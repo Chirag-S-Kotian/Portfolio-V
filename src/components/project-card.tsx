@@ -21,6 +21,7 @@ interface Props {
   link?: string;
   image?: string;
   video?: string;
+  poster?: string;
   links?: readonly {
     icon: React.ReactNode;
     type: string;
@@ -38,6 +39,7 @@ export function ProjectCard({
   link,
   image,
   video,
+  poster,
   links,
   className,
 }: Props) {
@@ -47,7 +49,7 @@ export function ProjectCard({
         "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full"
       }
     >
-      {video && <ProjectVideo src={video} title={title} />}
+      {video && <ProjectVideo src={video} poster={poster} title={title} />}
       <Link
         href={href || "#"}
         className={cn("block cursor-pointer", className)}

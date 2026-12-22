@@ -1,21 +1,23 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { getBlogPosts } from "@/data/blog";
+import { getContent } from "@/lib/content";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Blog",
-  description: "My thoughts on Full Stack Blockchain development, life, and more.",
-};
+export async function generateMetadata() {
+  const page = (await getContent()).pages.find((p) => p.key === "blog");
+  return { title: page?.title, description: page?.description };
+}
 
 const BLUR_FADE_DELAY = 0.04;
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
+  const page = (await getContent()).pages.find((p) => p.key === "blog");
 
   return (
     <section>
       <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="font-medium text-2xl mb-8 tracking-tighter">Blog</h1>
+        <h1 className="font-medium text-2xl mb-8 tracking-tighter">{page?.title}</h1>
       </BlurFade>
       {posts
         .sort((a, b) => {

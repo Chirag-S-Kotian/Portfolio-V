@@ -4,7 +4,7 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 // Downloads nothing until half visible. No autoplay with reduced motion or Save-Data.
-export function ProjectVideo({ src, title }: { src: string; title: string }) {
+export function ProjectVideo({ src, poster, title }: { src: string; poster?: string; title: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -37,7 +37,7 @@ export function ProjectVideo({ src, title }: { src: string; title: string }) {
       <video
         ref={ref}
         src={src}
-        poster={src.replace(/\.mp4$/, ".webp")}
+        poster={poster}
         preload="none"
         loop
         muted

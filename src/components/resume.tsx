@@ -6,9 +6,8 @@ import { Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
-const resumeFileUrl = "/c.pdf"
 
-export default function Resume({ isDarkMode }: { isDarkMode: boolean }) {
+export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, subtitle }: { isDarkMode: boolean; fileUrl: string; heading: string; subtitle: string }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
@@ -35,7 +34,7 @@ export default function Resume({ isDarkMode }: { isDarkMode: boolean }) {
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            Resume Preview
+            {heading}
           </motion.h1>
           <motion.p 
             className={`text-sm sm:text-base lg:text-lg ${
@@ -45,7 +44,7 @@ export default function Resume({ isDarkMode }: { isDarkMode: boolean }) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Chirag S Kotian - DevOps Engineer & Full Stack Developer
+            {subtitle}
           </motion.p>
         </motion.div>
 

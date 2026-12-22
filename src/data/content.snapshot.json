@@ -1,0 +1,813 @@
+{
+  "version": 1,
+  "settings": {
+    "title": "Chirag S Kotian - DevOps Engineer & Full Stack Developer | Multi-Cloud Expert",
+    "shortName": "Chirag DevOps",
+    "description": "Chirag S Kotian - DevOps Engineer & Full Stack Developer specializing in multi-cloud infrastructure (AWS, GCP, Azure), automation, and modern web development. Expert in building scalable systems and optimizing deployment pipelines across cloud platforms.",
+    "keywords": [
+      "Chirag S Kotian",
+      "Chirag Kotian",
+      "Chirag S Kotian DevOps",
+      "Chirag Kotian Engineer",
+      "Chirag S Kotian India",
+      "Chirag Kotian Udupi",
+      "Chirag S Kotian Karnataka",
+      "DevOps Engineer",
+      "Full Stack Developer",
+      "Cloud Infrastructure",
+      "AWS",
+      "Google Cloud Platform",
+      "Microsoft Azure",
+      "Kubernetes",
+      "Docker",
+      "Terraform",
+      "Ansible",
+      "CI/CD",
+      "Jenkins",
+      "GitLab CI/CD",
+      "GitHub Actions",
+      "Prometheus",
+      "Grafana",
+      "ELK Stack",
+      "Infrastructure as Code",
+      "Cloud Security",
+      "DevSecOps",
+      "Microservices",
+      "Container Orchestration",
+      "Linux",
+      "Shell Scripting",
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "React",
+      "Next.js",
+      "Express.js",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "API Development",
+      "RESTful APIs",
+      "GraphQL",
+      "Web Development",
+      "Frontend Development",
+      "Backend Development",
+      "Database Design",
+      "System Architecture",
+      "Software Engineering",
+      "Agile Development",
+      "Scrum",
+      "Multi-Cloud Architecture",
+      "Cloud Migration",
+      "Cost Optimization",
+      "Disaster Recovery",
+      "Backup Solutions",
+      "Udupi",
+      "Karnataka",
+      "India",
+      "Remote Work",
+      "Freelance DevOps",
+      "Cloud Consultant",
+      "Full Stack Engineer",
+      "Software Developer",
+      "Tech Professional",
+      "IT Professional",
+      "Computer Science",
+      "MCA Student",
+      "BCA Graduate"
+    ],
+    "themeColor": "#000000",
+    "shareImage": null
+  },
+  "profile": {
+    "name": "Chirag S Kotian",
+    "initials": "CK",
+    "location": "Udupi ,KARNATAKA - IN",
+    "locationLink": "https://www.google.com/maps/place/Udupi",
+    "description": "Chirag S Kotian - DevOps Engineer & Full Stack Developer specializing in multi-cloud infrastructure (AWS, GCP, Azure), automation, and modern web development. Expert in building scalable systems and optimizing deployment pipelines across cloud platforms.",
+    "summary": "I am Chirag S Kotian, a DevOps Engineer and Full Stack Developer with expertise in multi-cloud infrastructure, containerization, and automation. I specialize in designing and implementing CI/CD pipelines, managing cloud resources across AWS, Google Cloud Platform, and Microsoft Azure, and developing modern web applications using React, Node.js, and cloud technologies. With experience in Docker, Kubernetes, and infrastructure as code tools like Terraform and Ansible, I help organizations streamline their deployment processes and maintain robust, scalable systems across multiple cloud platforms. I am a recent Graduate in Bachelor of Computer Application [B.C.A](/#education), now Pursuing My Post-Graduation Master of Computer Application [M.C.A](/#education), with a strong focus on DevOps practices, multi-cloud technologies, and full-stack development.",
+    "email": "ckotian117@gmail.com",
+    "tel": "+91-7676573108",
+    "avatar": {
+      "key": "2dc148c929effcad295173c6568dd198b687ba3ae5b30c6bcc645d5288d3ac51.webp",
+      "contentType": "image/webp",
+      "width": 512,
+      "height": 512,
+      "posterKey": null
+    },
+    "resume": {
+      "key": "da428699cd909799259ad5eadbef45372c7e9993dd03c8d1b047048dd8cd87de.pdf",
+      "contentType": "application/pdf",
+      "width": null,
+      "height": null,
+      "posterKey": null
+    }
+  },
+  "skills": [
+    "AWS",
+    "Google Cloud Platform",
+    "Microsoft Azure",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "Ansible",
+    "Jenkins",
+    "GitLab CI/CD",
+    "GitHub Actions",
+    "Prometheus",
+    "Grafana",
+    "ELK Stack",
+    "Linux",
+    "Shell Scripting",
+    "Bash",
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "Node.js",
+    "React",
+    "Next.js",
+    "Express.js",
+    "MongoDB",
+    "PostgreSQL",
+    "MySQL",
+    "YAML",
+    "JSON",
+    "Nginx",
+    "Apache",
+    "Istio",
+    "Helm",
+    "Minikube",
+    "EC2",
+    "S3",
+    "RDS",
+    "VPC",
+    "IAM",
+    "CloudFormation",
+    "CloudWatch",
+    "Route53",
+    "Load Balancers",
+    "Auto Scaling",
+    "Git",
+    "GitHub",
+    "GitLab",
+    "Monitoring",
+    "Logging",
+    "Infrastructure as Code",
+    "Microservices",
+    "Container Orchestration",
+    "Cloud Security",
+    "DevSecOps",
+    "GCP Compute Engine",
+    "GCP Cloud Storage",
+    "GCP Kubernetes Engine",
+    "GCP Cloud Functions",
+    "GCP BigQuery",
+    "Azure Virtual Machines",
+    "Azure Container Instances",
+    "Azure Kubernetes Service",
+    "Azure DevOps",
+    "Azure Functions",
+    "Azure Storage",
+    "Azure Active Directory",
+    "Multi-Cloud Architecture",
+    "Cloud Migration",
+    "Cost Optimization",
+    "Backup Solutions",
+    "Full Stack Development",
+    "API Development",
+    "RESTful APIs",
+    "Web Development",
+    "Frontend Development",
+    "Backend Development"
+  ],
+  "education": [
+    {
+      "school": "Poornaprajna Institute of Management,Udupi",
+      "degree": "Master's Degree of Computer Application (M.C.A)",
+      "href": "https://github.com/Chirag-S-Kotian",
+      "logo": {
+        "key": "614ce27e4928a83e8775bb948466f834a713c8cc4fb5555082899cedcf39b17f.webp",
+        "contentType": "image/webp",
+        "width": 256,
+        "height": 256,
+        "posterKey": null
+      },
+      "start": "2024",
+      "end": "2026"
+    },
+    {
+      "school": "Shree Devi College of Information Science,Mangalore",
+      "degree": "Bachelor's Degree of Computer Application (B.C.A)",
+      "href": "https://www.linkedin.com/in/Chirag-S-Kotian",
+      "logo": {
+        "key": "9ecbce3836eeb489b77cd60d069f1db29137a5fad08b4420cefbd64a651bcc9a.webp",
+        "contentType": "image/webp",
+        "width": 256,
+        "height": 256,
+        "posterKey": null
+      },
+      "start": "2021",
+      "end": "2024"
+    },
+    {
+      "school": "Hindu P.U College,Shirva",
+      "degree": "12th P.U.C in Science",
+      "href": "https://twitter.com/Chirag_S_kotian",
+      "logo": {
+        "key": "1fbfb94f6378df23c47e6555e737458b702e355ade329df9d3ca4960f30c633d.webp",
+        "contentType": "image/webp",
+        "width": 256,
+        "height": 256,
+        "posterKey": null
+      },
+      "start": "2019",
+      "end": "2021"
+    },
+    {
+      "school": "Hindu Junior college,Shirva",
+      "degree": "10th S.S.L.C",
+      "href": "https://www.linkedin.com/in/Chirag-S-Kotian",
+      "logo": {
+        "key": "b324962eadb8c32d1542b37170acbcb15c99424a5d9fc22d40c44186b99eb211.webp",
+        "contentType": "image/webp",
+        "width": 256,
+        "height": 256,
+        "posterKey": null
+      },
+      "start": "2016",
+      "end": "2019"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Project Goku - Enterprise Kubernetes Deployment",
+      "href": "https://github.com/Chirag-S-Kotian/Tasky",
+      "dates": "Dec 2024 - Present",
+      "description": "Enterprise-grade Kubernetes deployment solution implementing GitOps principles and Infrastructure as Code. Features complete CI/CD pipeline with AWS EKS, Terraform, Helm, GitHub Actions, and monitoring stack with Prometheus/Grafana for production-ready deployments.",
+      "technologies": [
+        "Kubernetes",
+        "AWS EKS",
+        "Terraform",
+        "Helm",
+        "Docker",
+        "GitHub Actions",
+        "GitOps",
+        "Infrastructure as Code",
+        "Prometheus",
+        "Grafana",
+        "AWS CLI",
+        "kubectl",
+        "VPC",
+        "Subnets",
+        "IAM",
+        "Container Orchestration",
+        "CI/CD Pipeline",
+        "Monitoring",
+        "Production Deployment"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/Tasky"
+        }
+      ],
+      "image": {
+        "key": "4729256c089698f9e366639c0c545e9aa13bc52041a8e927debe5013d99f6335.webp",
+        "contentType": "image/webp",
+        "width": 1024,
+        "height": 1024,
+        "posterKey": null
+      },
+      "video": null
+    },
+    {
+      "title": "BARTOZ-AI - RAG Research Assistant",
+      "href": "https://github.com/Chirag-S-Kotian/BARTOZ-AI",
+      "dates": "Apr 2025 - Sep 2025",
+      "description": "Open-source RAG (Retrieval-Augmented Generation) platform for AI/ML/LLM research. Features async data ingestion (1000+ docs), modern Streamlit UI, FastAPI backend, and integration with Gemini/DeepSeek models for state-of-the-art AI research assistance.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Streamlit",
+        "LangChain",
+        "FAISS",
+        "Gemini AI",
+        "DeepSeek AI",
+        "OpenRouter API",
+        "Async Programming",
+        "RAG Pipeline",
+        "Vector Databases",
+        "AI/ML Integration",
+        "RESTful APIs",
+        "Data Ingestion",
+        "Document Processing",
+        "Research Automation",
+        "AI Research Tools"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/BARTOZ-AI"
+        }
+      ],
+      "image": {
+        "key": "bb3db923e0f5efb0abd867a9e1cbbf526be59240c6e987a7e818d8bfbedf9666.webp",
+        "contentType": "image/webp",
+        "width": 1024,
+        "height": 1024,
+        "posterKey": null
+      },
+      "video": null
+    },
+    {
+      "title": "Genkart - E-commerce DevSecOps Platform",
+      "href": "https://github.com/Chirag-S-Kotian/genkart",
+      "dates": "May 2025 - Aug 2025",
+      "description": "Full-stack e-commerce platform with complete DevSecOps pipeline. Features Next.js frontend, Node.js/Express backend, MongoDB Atlas, Docker containerization, Kubernetes deployment, Helm charts, ArgoCD GitOps, and automated CI/CD with security scanning.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB Atlas",
+        "TailwindCSS",
+        "Material UI",
+        "Cloudinary",
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "ArgoCD",
+        "Terraform",
+        "GCP GKE",
+        "GitHub Actions",
+        "Trivy",
+        "SonarQube",
+        "JWT Authentication",
+        "DevSecOps",
+        "GitOps"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/genkart"
+        }
+      ],
+      "image": {
+        "key": "07f01b3cc6ea4ba70dc214bcf9b71fe2ca24383c473e3442fff7a5447b6a2b6e.webp",
+        "contentType": "image/webp",
+        "width": 1024,
+        "height": 1024,
+        "posterKey": null
+      },
+      "video": null
+    },
+    {
+      "title": "Jobify - DevOps Job Search Automation",
+      "href": "https://github.com/Chirag-S-Kotian/jobify",
+      "dates": "Jan 2025 - May 2025",
+      "description": "Python automation script for finding DevOps jobs on Twitter using Twitter API v2. Features intelligent keyword filtering, retweet exclusion, rate limit handling, and automated job discovery for DevOps roles, internships, and entry-level positions.",
+      "technologies": [
+        "Python",
+        "Twitter API v2",
+        "Tweepy",
+        "Python-dotenv",
+        "Automation",
+        "API Integration",
+        "Job Search",
+        "DevOps",
+        "Rate Limiting",
+        "Data Filtering",
+        "Social Media Mining",
+        "Career Automation"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/jobify"
+        }
+      ],
+      "image": {
+        "key": "be7efaf3ddbecc3b964d562b704271887bc2c9c68b414d12420901ccd3f793ff.webp",
+        "contentType": "image/webp",
+        "width": 1024,
+        "height": 1024,
+        "posterKey": null
+      },
+      "video": null
+    },
+    {
+      "title": "Obito - Tic Tac Toe DevSecOps Demo",
+      "href": "https://github.com/Chirag-S-Kotian/obito",
+      "dates": "Mar 2025 - Aug 2025",
+      "description": "DevSecOps pipeline implementation for a Tic Tac Toe game built with React and TypeScript. Features fully functional game with score tracking, game history with timestamps, winning combination highlights, reset functionality, and responsive design for all devices.",
+      "technologies": [
+        "React 18",
+        "TypeScript",
+        "TailwindCSS",
+        "Lucide React",
+        "Vite",
+        "ESLint",
+        "Vitest",
+        "PostCSS",
+        "Autoprefixer",
+        "Game Development",
+        "DevSecOps",
+        "Containerization",
+        "Responsive Design",
+        "State Management",
+        "Component Architecture",
+        "Game Logic",
+        "Score Tracking",
+        "Game History",
+        "Winning Combinations",
+        "Event Handling",
+        "User Interface",
+        "Modern React Hooks",
+        "TypeScript Configuration",
+        "Build Tools"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/obito"
+        }
+      ],
+      "image": {
+        "key": "b50e85a1dc27b0baef42445bdb5e51e3e87858e962703ef068da4b4350f67d37.webp",
+        "contentType": "image/webp",
+        "width": 1024,
+        "height": 1024,
+        "posterKey": null
+      },
+      "video": null
+    },
+    {
+      "title": "Beerus DevSecOps Pipeline",
+      "href": "https://github.com/Chirag-S-Kotian/Beerus-DevSecOps",
+      "dates": "Mar 2025 - Present",
+      "description": "Comprehensive DevSecOps pipeline for CDrive cloud storage application implementing CI/CD, security scanning, infrastructure as code, and monitoring. Features automated workflows with GitHub Actions, SonarQube, Trivy, Terraform, Kubernetes, and Prometheus/Grafana stack.",
+      "technologies": [
+        "Docker",
+        "Docker Compose",
+        "GitHub Actions",
+        "SonarQube",
+        "Trivy",
+        "Google Cloud Platform",
+        "Google Container Registry",
+        "Google Kubernetes Engine",
+        "ArgoCD",
+        "Terraform",
+        "Kubernetes",
+        "Helm",
+        "Prometheus",
+        "Grafana",
+        "Neon PostgreSQL",
+        "Prisma ORM",
+        "TypeScript",
+        "Next.js",
+        "Express.js",
+        "Cloudinary",
+        "DevSecOps",
+        "CI/CD Pipeline",
+        "Infrastructure as Code",
+        "Security Scanning",
+        "Container Orchestration"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/Beerus-DevSecOps"
+        }
+      ],
+      "image": {
+        "key": "6d81b1dba5071c433f3d258db3a8b2d37d469f9bff35d5cc1d8c895c9a98392e.webp",
+        "contentType": "image/webp",
+        "width": 1024,
+        "height": 1024,
+        "posterKey": null
+      },
+      "video": null
+    },
+    {
+      "title": "InfraGen AI - Infrastructure Generator",
+      "href": "https://github.com/Chirag-S-Kotian/infragen",
+      "dates": "Apr 2025 - Aug 2025",
+      "description": "AI-powered infrastructure-as-code generator that transforms natural language requirements into production-ready Terraform code. Features advanced AI models (DeepSeek, Gemini), modern React UI, FastAPI backend, and supports multiple cloud providers with intelligent code generation.",
+      "technologies": [
+        "React",
+        "FastAPI",
+        "Python",
+        "Vite",
+        "TypeScript",
+        "JavaScript",
+        "OpenRouter API",
+        "Gemini AI",
+        "DeepSeek AI",
+        "Terraform",
+        "AWS",
+        "Google Cloud Platform",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Infrastructure as Code",
+        "AI/ML Integration",
+        "RESTful APIs",
+        "CORS",
+        "Environment Variables",
+        "Natural Language Processing",
+        "Code Generation",
+        "Multi-Cloud Support",
+        "Modern UI/UX"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/infragen"
+        },
+        {
+          "type": "Website",
+          "href": "https://infra-mind-forge.vercel.app/"
+        }
+      ],
+      "image": {
+        "key": "3c82ad7be238e39f4774aeddc5b1d3fe3efd2a8098c172c6a383e968437032a1.webp",
+        "contentType": "image/webp",
+        "width": 1024,
+        "height": 1024,
+        "posterKey": null
+      },
+      "video": null
+    },
+    {
+      "title": "The Baratie",
+      "href": "https://baratie.netlify.app",
+      "dates": "Jan 2024 - Feb 2024",
+      "description": "Food recipe website that allows users to browse various recipes provided by TheMealDB API. Features recipe search, random recipe discovery, detailed recipe information with ingredients and instructions, and responsive design for seamless experience across devices.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TheMealDB API",
+        "Responsive Design",
+        "Web Development",
+        "Frontend Development",
+        "API Integration",
+        "DOM Manipulation",
+        "Event Handling",
+        "Search Functionality",
+        "Random Recipe Generation",
+        "Recipe Details",
+        "Cross-browser Compatibility",
+        "User Interface Design",
+        "Web APIs",
+        "Fetch API",
+        "JSON Data Handling",
+        "Recipe Search",
+        "Food API"
+      ],
+      "links": [
+        {
+          "type": "Website",
+          "href": "https://baratie.netlify.app"
+        }
+      ],
+      "image": null,
+      "video": {
+        "key": "4addb67b85f58e104be1574dbeef9403fe819bbe911a756e5314a87be8afbc2c.mp4",
+        "contentType": "video/mp4",
+        "width": 960,
+        "height": 510,
+        "posterKey": "df17029cb937c2568ea846b5146e7576212ad4f4d4be6f1d098a1d26875ca72b.webp"
+      }
+    },
+    {
+      "title": "Cdrive",
+      "href": "https://cdrive.vercel.app",
+      "dates": "Aug 2024 - Oct 2024",
+      "description": "Cdrive is a cloud storage platform that allows users to upload and access files from anywhere in the world.",
+      "technologies": [
+        "Next.js 14",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Shadcn",
+        "nodemailer",
+        "multer",
+        "prisma",
+        "cloudinary",
+        "lucid-react",
+        "frmaer-motion",
+        "tailwindcss"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/client"
+        },
+        {
+          "type": "Website",
+          "href": "https://cdrive.vercel.app"
+        }
+      ],
+      "image": null,
+      "video": {
+        "key": "0f93aa7daaeca6c5af66d03748185432e5c5d4da7993f047e0d5668a27817b68.mp4",
+        "contentType": "video/mp4",
+        "width": 960,
+        "height": 540,
+        "posterKey": "9c784ba03a47e3ee68f386a746d0fbf3a2fb5f2c142437e1ad95472430b5ed54.webp"
+      }
+    },
+    {
+      "title": "Flex Chat",
+      "href": "https://github.com/Chirag-S-Kotian/flex-chat.git",
+      "dates": "Feb 2024 - March 2024",
+      "description": "A real-time chat application that enables instant messaging between users, featuring seamless communication and user-friendly interface.",
+      "technologies": [
+        "React",
+        "TailwindCSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Vite",
+        "Socket.IO"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/flex-chat.git"
+        }
+      ],
+      "image": null,
+      "video": {
+        "key": "590d4dbd7850a936d42b7aa69772e691fe660aac955b4ebc7a020e7a48253880.mp4",
+        "contentType": "video/mp4",
+        "width": 960,
+        "height": 510,
+        "posterKey": "cbf49b8f73a65f7d35ec85968182cc457755d5596122b3b7af6b44c05de3de6a.webp"
+      }
+    },
+    {
+      "title": "Elbaf",
+      "href": "https://github.com/Chirag-S-Kotian/food-store-app.git",
+      "dates": "April 2024 - June 2024",
+      "description": "Elbaf Food Restaurant’s frontend website features a visually appealing design with an intuitive user interface, showcasing menus, chef bios, and customer reviews.",
+      "technologies": [
+        "React",
+        "Javascript",
+        "Vite",
+        "MongoDB",
+        "TailwindCSS",
+        "Shadcn UI"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/food-store-app.git"
+        }
+      ],
+      "image": null,
+      "video": {
+        "key": "4fd549e3766bf2c90c725ae3e024ea4c9255b8e9838947c8805db7a970801dd8.mp4",
+        "contentType": "video/mp4",
+        "width": 960,
+        "height": 510,
+        "posterKey": "3650bfa341bd5a6eeb3d11d248bc7303a1a208ce57f5434d79e7a8cb4fe8d9c9.webp"
+      }
+    },
+    {
+      "title": "Personal Blog",
+      "href": "https://github.com/Chirag-S-Kotian/ck-tweet.git",
+      "dates": "April 2024 - July 2024",
+      "description": "A personal blogging platform built with Django, offering customizable templates, user authentication, and seamless content management.",
+      "technologies": [
+        "Python",
+        "HTML",
+        "CSS",
+        "Django",
+        "SQL",
+        "Shadcn UI",
+        "Magic UI"
+      ],
+      "links": [
+        {
+          "type": "Source",
+          "href": "https://github.com/Chirag-S-Kotian/ck-tweet.git"
+        }
+      ],
+      "image": null,
+      "video": {
+        "key": "ea530b99e23ecf7d6b1c61247dada569aeb7e47a9fe8cd3d1367c08ab990750f.mp4",
+        "contentType": "video/mp4",
+        "width": 960,
+        "height": 540,
+        "posterKey": "e5f34a678e5280fc4210db278a5db6bd57902cbd55616a8f4614576e0dc99ee0.webp"
+      }
+    }
+  ],
+  "socials": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/Chirag-S-Kotian",
+      "icon": "github",
+      "navbar": true
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/Chirag-S-Kotian",
+      "icon": "linkedin",
+      "navbar": true
+    },
+    {
+      "name": "X",
+      "url": "https://twitter.com/Chirag_S_kotian",
+      "icon": "x",
+      "navbar": true
+    },
+    {
+      "name": "Send Email",
+      "url": "mailto:ckotian117@gmail.com",
+      "icon": "email",
+      "navbar": false
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "heading": "Hi, I'm Chirag 👋",
+      "intro": "",
+      "body": "Chirag S Kotian - DevOps Engineer & Full Stack Developer specializing in multi-cloud infrastructure (AWS, GCP, Azure), automation, and modern web development. Expert in building scalable systems and optimizing deployment pipelines across cloud platforms.",
+      "visible": true
+    },
+    {
+      "key": "about",
+      "heading": "About",
+      "intro": "",
+      "body": "I am Chirag S Kotian, a DevOps Engineer and Full Stack Developer with expertise in multi-cloud infrastructure, containerization, and automation. I specialize in designing and implementing CI/CD pipelines, managing cloud resources across AWS, Google Cloud Platform, and Microsoft Azure, and developing modern web applications using React, Node.js, and cloud technologies. With experience in Docker, Kubernetes, and infrastructure as code tools like Terraform and Ansible, I help organizations streamline their deployment processes and maintain robust, scalable systems across multiple cloud platforms. I am a recent Graduate in Bachelor of Computer Application [B.C.A](/#education), now Pursuing My Post-Graduation Master of Computer Application [M.C.A](/#education), with a strong focus on DevOps practices, multi-cloud technologies, and full-stack development.",
+      "visible": true
+    },
+    {
+      "key": "education",
+      "heading": "Education",
+      "intro": "",
+      "body": "",
+      "visible": true
+    },
+    {
+      "key": "skills",
+      "heading": "Skills",
+      "intro": "",
+      "body": "",
+      "visible": true
+    },
+    {
+      "key": "projects",
+      "heading": "Check out my latest work",
+      "intro": "My Projects",
+      "body": "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
+      "visible": true
+    },
+    {
+      "key": "contact",
+      "heading": "Get in Touch",
+      "intro": "Contact",
+      "body": "Ready to collaborate? Feel free to reach out [on Twitter/X](https://twitter.com/Chirag_S_kotian) for DevOps consulting, infrastructure automation, or full-stack development projects. I'm always excited to discuss innovative solutions and new opportunities!",
+      "visible": true
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/",
+      "icon": "home"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects",
+      "icon": "globe"
+    },
+    {
+      "label": "Resume",
+      "href": "/resume",
+      "icon": "resume"
+    }
+  ],
+  "pages": [
+    {
+      "key": "blog",
+      "title": "Blog",
+      "description": "My thoughts on Full Stack Blockchain development, life, and more."
+    },
+    {
+      "key": "projects",
+      "title": "",
+      "description": ""
+    },
+    {
+      "key": "resume",
+      "title": "Resume Preview",
+      "description": "DevOps Engineer & Full Stack Developer"
+    }
+  ]
+}

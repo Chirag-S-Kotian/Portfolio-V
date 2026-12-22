@@ -1,19 +1,16 @@
+import { getContent } from "@/lib/content";
 import type { MetadataRoute } from "next";
-import { DATA } from "@/data/resume";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { settings } = await getContent();
   return {
-    name: `${DATA.name} - DevOps Engineer Portfolio`,
-    short_name: "Chirag DevOps",
-    description: DATA.description,
+    name: settings.title,
+    short_name: settings.shortName,
+    description: settings.description,
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#000000",
-    orientation: "portrait-primary",
-    scope: "/",
-    lang: "en",
-    categories: ["technology", "business", "productivity"],
+    theme_color: settings.themeColor,
     icons: [{ src: "/favicon.ico", sizes: "any", type: "image/x-icon" }],
   };
 }

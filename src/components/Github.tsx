@@ -17,12 +17,11 @@ interface Repo {
   html_url: string
 }
 
-export default function GitHub() {
+export default function GitHub({ username: GITHUB_USERNAME, heading }: { username: string; heading: string }) {
   const [repos, setRepos] = useState<Repo[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const GITHUB_USERNAME = 'Chirag-S-Kotian'
 
   useEffect(() => {
     const fetchRepos = async () => {
@@ -41,7 +40,7 @@ export default function GitHub() {
     }
 
     fetchRepos()
-  }, []);
+  }, [GITHUB_USERNAME]);
 
   if (isLoading) {
     return <div className="text-center py-10">Loading repositories...</div>
@@ -54,7 +53,7 @@ export default function GitHub() {
   return (
     <div className="w-full p-4 bg-background transition-colors duration-300">
       <div className="flex justify-between items-center mb-8">
-        <h2 className="text-3xl font-bold text-primary">GitHub Repositories for {GITHUB_USERNAME}</h2>
+        <h2 className="text-3xl font-bold text-primary">{heading || `GitHub repositories for ${GITHUB_USERNAME}`}</h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {repos.map((repo) => (
