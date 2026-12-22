@@ -11,7 +11,7 @@ export const DATA = {
     "Chirag S Kotian - DevOps Engineer & Full Stack Developer specializing in multi-cloud infrastructure (AWS, GCP, Azure), automation, and modern web development. Expert in building scalable systems and optimizing deployment pipelines across cloud platforms.",
   summary:
     "I am Chirag S Kotian, a DevOps Engineer and Full Stack Developer with expertise in multi-cloud infrastructure, containerization, and automation. I specialize in designing and implementing CI/CD pipelines, managing cloud resources across AWS, Google Cloud Platform, and Microsoft Azure, and developing modern web applications using React, Node.js, and cloud technologies. With experience in Docker, Kubernetes, and infrastructure as code tools like Terraform and Ansible, I help organizations streamline their deployment processes and maintain robust, scalable systems across multiple cloud platforms. I am a recent Graduate in Bachelor of Computer Application [B.C.A](/#education), now Pursuing My Post-Graduation Master of Computer Application [M.C.A](/#education), with a strong focus on DevOps practices, multi-cloud technologies, and full-stack development.",
-  avatarUrl: "/me1.jpeg",
+  avatarUrl: "/media/me1.webp",
   skills: [
     "AWS",
     "Google Cloud Platform",
@@ -133,7 +133,7 @@ export const DATA = {
       school: "Poornaprajna Institute of Management,Udupi",
       href: "https://github.com/Chirag-S-Kotian",
       degree: "Master's Degree of Computer Application (M.C.A)",
-      logoUrl: "/clg1.jpeg",
+      logoUrl: "/media/clg1.webp",
       start: "2024",
       end: "2026",
     },
@@ -141,7 +141,7 @@ export const DATA = {
       school: "Shree Devi College of Information Science,Mangalore",
       href: "https://www.linkedin.com/in/Chirag-S-Kotian",
       degree: "Bachelor's Degree of Computer Application (B.C.A)",
-      logoUrl: "/clg3.jpeg",
+      logoUrl: "/media/clg3.webp",
       start: "2021",
       end: "2024",
     },
@@ -149,7 +149,7 @@ export const DATA = {
       school: "Hindu P.U College,Shirva",
       href: "https://twitter.com/Chirag_S_kotian",
       degree: "12th P.U.C in Science",
-      logoUrl: "/clg4.jpeg",
+      logoUrl: "/media/clg4.webp",
       start: "2019",
       end: "2021",
     },
@@ -157,7 +157,7 @@ export const DATA = {
       school: "Hindu Junior college,Shirva",
       href: "https://www.linkedin.com/in/Chirag-S-Kotian",
       degree: "10th S.S.L.C",
-      logoUrl: "/clg2.jpeg",
+      logoUrl: "/media/clg2.webp",
       start: "2016",
       end: "2019",
     },
@@ -198,7 +198,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/goku.png",
+      image: "/media/goku.webp",
       video: "",
     },
     {
@@ -234,7 +234,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/bartozai.png",
+      image: "/media/bartozai.webp",
       video: "",
     },
     {
@@ -273,7 +273,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/genkart.png",
+      image: "/media/genkart.webp",
       video: "",
     },
     {
@@ -304,7 +304,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/jobify.png",
+      image: "/media/jobify.webp",
       video: "",
     },
     {
@@ -347,7 +347,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/obito.png",
+      image: "/media/obito.webp",
       video: "",
     },
     {
@@ -391,7 +391,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/beerus.png",
+      image: "/media/beerus.webp",
       video: "",
     },
     {
@@ -439,7 +439,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/infragen.png",
+      image: "/media/infragen.webp",
       video: "",
     },
     {
@@ -480,7 +480,7 @@ export const DATA = {
       ],
       image: "",
       video:
-        "/P1.mp4",
+        "/media/P1.mp4",
     },
     {
       title: "Cdrive",
@@ -518,7 +518,7 @@ export const DATA = {
       ],
       image: "",
       video:
-        "/P5.mp4",
+        "/media/P5.mp4",
     },
     {
       title: "Flex Chat",
@@ -544,7 +544,7 @@ export const DATA = {
         },
       ],
       image: "",
-      video: "/P4.mp4",
+      video: "/media/P4.mp4",
     },
     {
       title: "Elbaf",
@@ -569,7 +569,7 @@ export const DATA = {
         },
       ],
       image: "",
-      video: "/P3.mp4",
+      video: "/media/P3.mp4",
     },
     {
       title: "Personal Blog",
@@ -596,7 +596,7 @@ export const DATA = {
       ],
       image: "",
       video:
-        "/P2.mp4",
+        "/media/P2.mp4",
     },
   ],
 } as const;

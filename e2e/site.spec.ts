@@ -4,7 +4,7 @@ const local = (url: string, base: string) => new URL(new URL(url).pathname, base
 
 test("every sitemap URL exists", async ({ request, baseURL }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
   expect(urls.length).toBeGreaterThan(0);
   for (const url of urls) {
     expect((await request.get(local(url, baseURL!))).status(), url).toBe(200);

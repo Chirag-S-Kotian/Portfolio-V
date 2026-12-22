@@ -142,3 +142,13 @@ code[data-line-numbers-max-digits="2"] > [data-line]::before {
 code[data-line-numbers-max-digits="3"] > [data-line]::before {
   width: 3rem;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.4s ease-out backwards;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+  }
+}
