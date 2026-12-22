@@ -68,7 +68,8 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <iframe
-                  src={resumeFileUrl}
+                  // A fresh URL: browsers hold for a year the first copy, which forbade framing.
+                  src={`${resumeFileUrl}?view`}
                   className="w-full h-full border-0 rounded-lg"
                   title="Resume Preview"
                 />
@@ -93,7 +94,8 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            <a href={resumeFileUrl} download className="flex items-center space-x-2 sm:space-x-3">
+            {/* The file is on another origin, where `download` is ignored: keep this page open. */}
+            <a href={resumeFileUrl} download target="_blank" rel="noopener" className="flex items-center space-x-2 sm:space-x-3">
               <span className="relative z-10 font-semibold text-sm sm:text-base">Download Resume</span>
               <motion.div
                 animate={{ y: isHovered ? 2 : 0 }}
