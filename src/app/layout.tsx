@@ -3,6 +3,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Inter as FontSans } from "next/font/google";
 import "./globals.css";
@@ -15,7 +16,7 @@ const fontSans = FontSans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(DATA.url),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `Chirag S Kotian - DevOps Engineer & Full Stack Developer | Multi-Cloud Expert`,
     template: `%s | Chirag S Kotian - DevOps Engineer`,
@@ -93,7 +94,7 @@ export const metadata: Metadata = {
     "MCA Student",
     "BCA Graduate"
   ],
-  authors: [{ name: DATA.name, url: DATA.url }],
+  authors: [{ name: DATA.name, url: SITE_URL }],
   creator: DATA.name,
   publisher: DATA.name,
   formatDetection: {
@@ -104,26 +105,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Chirag S Kotian - DevOps Engineer & Full Stack Developer | Multi-Cloud Expert`,
     description: `Chirag S Kotian - DevOps Engineer & Full Stack Developer specializing in multi-cloud infrastructure (AWS, GCP, Azure), automation, and modern web development. Expert in building scalable systems.`,
-    url: DATA.url,
+    url: SITE_URL,
     siteName: `Chirag S Kotian - DevOps Engineer & Full Stack Developer`,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: `${DATA.url}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: `Chirag S Kotian - DevOps Engineer & Full Stack Developer Portfolio`,
-        type: "image/jpeg",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: `Chirag S Kotian - DevOps Engineer & Full Stack Developer`,
     description: `DevOps Engineer & Full Stack Developer specializing in multi-cloud infrastructure and modern web development.`,
     creator: "@Chirag_S_kotian",
-    images: [`${DATA.url}/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -137,7 +128,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: DATA.url,
+    canonical: SITE_URL,
   },
   category: "Technology",
   classification: "DevOps Engineering Portfolio",
@@ -152,14 +143,6 @@ export const metadata: Metadata = {
     "geo.position": "13.3409;74.7421",
     "ICBM": "13.3409, 74.7421",
   },
-  verification: {
-    google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
-    yahoo: "your-yahoo-verification-code",
-    other: {
-      "msvalidate.01": "your-bing-verification-code",
-    },
-  },
 };
 
 const jsonLd = {
@@ -167,8 +150,8 @@ const jsonLd = {
   "@type": "Person",
   "name": "Chirag S Kotian",
   "alternateName": ["Chirag Kotian", "Chirag S Kotian DevOps", "Chirag Kotian Engineer"],
-  "url": DATA.url,
-  "image": `${DATA.url}${DATA.avatarUrl}`,
+  "url": SITE_URL,
+  "image": `${SITE_URL}${DATA.avatarUrl}`,
   "description": "Chirag S Kotian - DevOps Engineer & Full Stack Developer specializing in multi-cloud infrastructure, automation, and modern web development",
   "jobTitle": ["DevOps Engineer", "Full Stack Developer", "Cloud Infrastructure Specialist"],
   "worksFor": {
@@ -193,7 +176,7 @@ const jsonLd = {
     DATA.contact.social.GitHub.url,
     DATA.contact.social.LinkedIn.url,
     DATA.contact.social.X.url,
-    DATA.url
+    SITE_URL
   ],
   "knowsAbout": DATA.skills,
   "alumniOf": DATA.education.map(edu => ({
@@ -247,7 +230,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body
@@ -256,35 +239,6 @@ export default function RootLayout({
           fontSans.variable
         )}
       >
-        <noscript>
-          <div style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            backgroundColor: '#000',
-            color: '#fff',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 9999,
-            textAlign: 'center',
-            padding: '20px',
-            fontFamily: 'system-ui, -apple-system, sans-serif'
-          }}>
-            <h1 style={{ fontSize: '2rem', marginBottom: '1rem' }}>JavaScript Required</h1>
-            <p style={{ fontSize: '1.1rem', marginBottom: '2rem', maxWidth: '600px' }}>
-              This portfolio website requires JavaScript to function properly. Please enable JavaScript in your browser settings to view the full experience.
-            </p>
-            <div style={{ fontSize: '1rem', opacity: 0.8 }}>
-              <p><strong>Chirag S Kotian</strong> - DevOps Engineer & Full Stack Developer</p>
-              <p>Email: ckotian117@gmail.com</p>
-              <p>GitHub: <a href="https://github.com/Chirag-S-Kotian" style={{ color: '#fff', textDecoration: 'underline' }}>github.com/Chirag-S-Kotian</a></p>
-            </div>
-          </div>
-        </noscript>
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             {children}

@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+
+const local = (url: string, base: string) => new URL(new URL(url).pathname, base).href;
+
+test("every sitemap URL exists", async ({ request, baseURL }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  expect(urls.length).toBeGreaterThan(0);
+  for (const url of urls) {
+    expect((await request.get(local(url, baseURL!))).status(), url).toBe(200);
+  }
+});
+
+test("robots points at the configured site", async ({ request, baseURL }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain(`Sitemap: ${baseURL}/sitemap.xml`);
+});
+
+test("no placeholder verification codes or JS-required overlay", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).not.toMatch(/your-[a-z]+-verification-code/);
+  expect(html).not.toContain("JavaScript Required");
+});
+
+test("JSON-LD parses and has no holes", async ({ page }) => {
+  await page.goto("/");
+  const json = await page.locator('script[type="application/ld+json"]').textContent();
+  const data = JSON.parse(json!);
+  expect(data.knowsAbout.length).toBeGreaterThan(0);
+  expect(data.knowsAbout).not.toContain(null);
+});
+
+test("manifest icons, share images and verification file load", async ({ page, request, baseURL }) => {
+  await page.goto("/");
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  const images = await page
+    .locator('meta[property="og:image"], meta[name="twitter:image"]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute("content")!));
+  const urls = [
+    ...manifest.icons.map((i: { src: string }) => new URL(i.src, baseURL).href),
+    ...images.map((i) => local(i, baseURL!)),
+    new URL("/google2a49076c7ca6a73e.html", baseURL).href,
+  ];
+  for (const url of urls) expect((await request.get(url)).status(), url).toBe(200);
+});
