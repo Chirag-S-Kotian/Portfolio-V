@@ -33,7 +33,7 @@ function Hero({ section, profile }: { section: Section; profile: Content["profil
                 width={112}
                 height={112}
                 priority
-                className="size-28 shrink-0 rounded-full border object-cover"
+                className="size-28 shrink-0 rounded-full border bg-muted object-cover"
               />
             </BlurFade>
           )}
@@ -154,7 +154,7 @@ function render(section: Section, content: Content) {
         <section id="contact">
           <div className="grid items-center justify-center gap-4 px-4 md:px-6 w-full py-12">
             <Banner section={section}>
-              <Markdown className={`${bannerText} [&_a]:text-blue-500 [&_a]:underline`}>{section.body}</Markdown>
+              <Markdown className={`${bannerText} [&_a]:text-blue-700 dark:[&_a]:text-blue-400 [&_a]:underline`}>{section.body}</Markdown>
             </Banner>
           </div>
         </section>

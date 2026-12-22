@@ -14,7 +14,6 @@ export default async function ResumePage() {
   const page = pages.find((p) => p.key === "resume");
   return (
     <Resume
-      isDarkMode={true}
       fileUrl={mediaUrl(profile.resume.key)}
       heading={page?.title ?? ""}
       subtitle={[profile.name, page?.description].filter(Boolean).join(" - ")}

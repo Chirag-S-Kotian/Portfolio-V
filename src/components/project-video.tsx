@@ -44,7 +44,7 @@ export function ProjectVideo({ src, poster, title }: { src: string; poster?: str
         playsInline
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="h-40 w-full object-cover object-top"
+        className="h-40 w-full bg-muted object-cover object-top"
       />
       <button
         type="button"

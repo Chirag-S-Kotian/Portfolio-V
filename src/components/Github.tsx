@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Bone, Bones, Loading } from "@/components/skeleton"
 import { Star, GitFork, Eye,ExternalLink } from "lucide-react"
 import Link from "next/link"
 
@@ -43,7 +44,12 @@ export default function GitHub({ username: GITHUB_USERNAME, heading }: { usernam
   }, [GITHUB_USERNAME]);
 
   if (isLoading) {
-    return <div className="text-center py-10">Loading repositories...</div>
+    return (
+      <Loading>
+        <Bone className="h-9 w-64" />
+        <Bones count={6} className="grid gap-6 sm:grid-cols-2" each="h-40" />
+      </Loading>
+    )
   }
 
   if (error) {
@@ -58,7 +64,7 @@ export default function GitHub({ username: GITHUB_USERNAME, heading }: { usernam
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {repos.map((repo) => (
           <Link href={repo.html_url} target="_blank" rel="noopener noreferrer" key={repo.id}>
-            <Card className="hover:shadow-lg dark:hover:shadow-primary/20 transition-all duration-300 border-2 border-primary/10 bg-card dark:bg-gray-800 p-4 h-full flex flex-col justify-between group">
+            <Card className="hover:shadow-lg dark:hover:shadow-primary/20 transition-all duration-300 border bg-card p-4 h-full flex flex-col justify-between group">
               <div>
                 <CardHeader className="pb-2">
                   <CardTitle className="truncate text-xl font-semibold text-primary group-hover:text-primary/80 flex items-center">

@@ -7,17 +7,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
 
-export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, subtitle }: { isDarkMode: boolean; fileUrl: string; heading: string; subtitle: string }) {
+export default function Resume({ fileUrl: resumeFileUrl, heading, subtitle }: { fileUrl: string; heading: string; subtitle: string }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
-    <div 
-      className={`min-h-screen p-4 sm:p-6 lg:p-8 transition-colors duration-500 ${
-        isDarkMode 
-          ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white' 
-          : 'bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-900'
-      }`}
-    >
+    <div className="min-h-screen p-4 text-foreground sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -26,20 +20,14 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
           className="mb-8 text-center"
         >
           <motion.h1 
-            className={`text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 ${
-              isDarkMode 
-                ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400' 
-                : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600'
-            }`}
+            className="mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-3xl font-bold text-transparent dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 sm:text-4xl lg:text-5xl"
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
             {heading}
           </motion.h1>
           <motion.p 
-            className={`text-sm sm:text-base lg:text-lg ${
-              isDarkMode ? 'text-gray-300' : 'text-gray-600'
-            }`}
+            className="text-sm text-muted-foreground sm:text-base lg:text-lg"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -55,15 +43,11 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
           className="mb-8"
         >
           <Card 
-            className={`overflow-hidden transition-all duration-300 ${
-              isDarkMode 
-                ? 'bg-gray-800/90 backdrop-blur-sm shadow-2xl shadow-blue-500/20 hover:shadow-blue-500/40 border border-gray-700/50' 
-                : 'bg-white/95 backdrop-blur-sm shadow-xl hover:shadow-2xl border-2 border-gray-200/50 hover:border-blue-300/50'
-            }`}
+            className="overflow-hidden border shadow-xl transition-shadow duration-300 hover:shadow-2xl dark:shadow-blue-500/10"
           >
             <CardContent className="p-2 sm:p-4 lg:p-6">
               <motion.div 
-                className="aspect-[8.5/11] w-full rounded-xl overflow-hidden shadow-inner"
+                className="aspect-[8.5/11] w-full rounded-xl overflow-hidden shadow-inner animate-pulse bg-muted motion-reduce:animate-none [&:has(iframe[data-ready])]:animate-none"
                 whileHover={{ scale: 1.01 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
@@ -72,6 +56,7 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
                   src={`${resumeFileUrl}?view`}
                   className="w-full h-full border-0 rounded-lg"
                   title="Resume Preview"
+                  onLoad={(e) => e.currentTarget.setAttribute("data-ready", "")}
                 />
               </motion.div>
             </CardContent>
@@ -86,11 +71,7 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
         >
           <Button 
             asChild 
-            className={`group relative overflow-hidden rounded-full px-6 py-3 sm:px-8 sm:py-4 text-white shadow-lg transition-all duration-300 ${
-              isDarkMode 
-                ? 'bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 hover:from-blue-600 hover:via-purple-600 hover:to-pink-600 hover:shadow-blue-500/50' 
-                : 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 hover:shadow-blue-500/50'
-            }`}
+            className="group relative overflow-hidden rounded-full px-6 py-3 sm:px-8 sm:py-4 text-white shadow-lg transition-all duration-300 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:shadow-blue-500/50"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
@@ -104,11 +85,7 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
                 <Download className="h-4 w-4 sm:h-5 sm:w-5 relative z-10" />
               </motion.div>
               <motion.span 
-                className={`absolute inset-0 h-full w-full ${
-                  isDarkMode
-                    ? 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600'
-                    : 'bg-gradient-to-r from-blue-700 via-purple-700 to-pink-700'
-                }`}
+                className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-700 via-purple-700 to-pink-700"
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: isHovered ? 1 : 0, opacity: isHovered ? 1 : 0 }}
                 transition={{ duration: 0.3 }}
@@ -126,11 +103,7 @@ export default function Resume({ isDarkMode, fileUrl: resumeFileUrl, heading, su
               transition={{ duration: 0.3 }}
               className="mt-4 text-center"
             >
-              <p className={`text-sm sm:text-base ${
-                isDarkMode 
-                  ? 'text-gray-300 bg-gray-800/50 px-4 py-2 rounded-full backdrop-blur-sm' 
-                  : 'text-gray-600 bg-white/50 px-4 py-2 rounded-full backdrop-blur-sm'
-              }`}>
+              <p className="text-sm text-muted-foreground sm:text-base">
                 Click to download the full resume
               </p>
             </motion.div>
