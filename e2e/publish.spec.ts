@@ -17,7 +17,7 @@ test("a change saved in the admin appears on the site, and goes away again", asy
   }).toPass({ timeout: 10_000 });
 
   const list = await (await request.get(`${ADMIN_URL}/edit/skills`, { headers: headers() })).text();
-  const id = list.match(new RegExp(`/edit/skills/([0-9a-f-]{36})">${name}<`))![1];
+  const id = list.match(new RegExp(`/edit/skills/([0-9a-f]{32})">${name}<`))![1];
   await request.post(`${ADMIN_URL}/act/skills/${id}/delete`, { headers: headers(), form: { x: "1" }, maxRedirects: 0 });
   await expect(async () => {
     await page.goto("/");
