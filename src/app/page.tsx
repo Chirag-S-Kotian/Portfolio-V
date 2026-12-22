@@ -3,6 +3,7 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Icon } from "@/components/icon";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
+import { SkillIcon } from "@/components/skill-icon";
 import { Badge } from "@/components/ui/badge";
 import { Content, getContent, mediaUrl } from "@/lib/content";
 import Image from "next/image";
@@ -108,7 +109,10 @@ function render(section: Section, content: Content) {
             <div className="flex flex-wrap gap-1">
               {content.skills.map((skill, id) => (
                 <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                  <Badge>{skill}</Badge>
+                  <Badge>
+                    {content.skillIcons[skill] && <SkillIcon src={content.skillIcons[skill]} />}
+                    {skill}
+                  </Badge>
                 </BlurFade>
               ))}
             </div>

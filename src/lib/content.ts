@@ -37,6 +37,9 @@ const schema = z.object({
     resume: media,
   }),
   skills: z.array(z.string()),
+  // Skill name to a linked picture; only skills that have one.
+  // Only the scheme is checked: an odd link shows no picture, it must not reject all the content.
+  skillIcons: z.record(z.string(), z.string().startsWith("https://")).default({}),
   education: z.array(
     z.object({ school: z.string(), degree: z.string(), href: url, logo: media, start: z.string(), end: z.string() })
   ),

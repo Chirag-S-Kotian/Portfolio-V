@@ -10,14 +10,15 @@ test("a change saved in the admin appears on the site, and goes away again", asy
   const name = `Zig-${Date.now()}`;
   const added = await request.post(`${ADMIN_URL}/edit/skills/new`, { headers: headers(), form: { name }, maxRedirects: 0 });
   expect(added.status()).toBe(303);
-  expect(added.headers().location, "the admin reports the site refreshed").toContain("saved=1");
+  expect(added.headers().location, "the admin reports the site refreshed").toContain("saved=saved");
   await expect(async () => {
     await page.goto("/");
     await expect(page.locator("#skills")).toContainText(name, { timeout: 500 });
   }).toPass({ timeout: 10_000 });
 
   const list = await (await request.get(`${ADMIN_URL}/edit/skills`, { headers: headers() })).text();
-  const id = list.match(new RegExp(`/edit/skills/([0-9a-f]{32})">${name}<`))![1];
+  // The tile's link, then its name with no other link in between.
+  const id = list.match(new RegExp(`href="/edit/skills/([0-9a-f]{32})"(?:(?!href=)[\\s\\S])*?>${name}<`))![1];
   await request.post(`${ADMIN_URL}/act/skills/${id}/delete`, { headers: headers(), form: { x: "1" }, maxRedirects: 0 });
   await expect(async () => {
     await page.goto("/");
