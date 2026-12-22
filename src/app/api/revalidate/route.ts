@@ -17,6 +17,7 @@ export async function POST(request: Request): Promise<Response> {
     console.error("revalidate:", error);
     return new Response("content unavailable", { status: 502 });
   }
-  revalidateTag("content");
+  // Expire at once: the admin has just saved.
+  revalidateTag("content", { expire: 0 });
   return Response.json({ revalidated: true });
 }
