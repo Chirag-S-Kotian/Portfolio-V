@@ -2,12 +2,12 @@
 
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <section className="py-24 text-center space-y-4">
-      <h1 className="text-2xl font-bold">This page could not load</h1>
+    <main className="wrap space-y-4 py-32 text-center">
+      <h1 className="title">This page could not load</h1>
       <p className="text-muted-foreground">Please try again in a moment.</p>
-      <button className="underline" onClick={reset}>
+      <button type="button" className="btn bg-primary text-primary-foreground" onClick={reset}>
         Try again
       </button>
-    </section>
+    </main>
   );
 }

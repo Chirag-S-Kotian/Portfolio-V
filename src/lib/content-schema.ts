@@ -27,6 +27,9 @@ export const schema = z.object({
   profile: z.object({
     name: z.string(),
     initials: z.string(),
+    // Newer fields default to empty, so content from an older admin still reads.
+    role: z.string().default(""),
+    availability: z.string().default(""),
     location: z.string(),
     locationLink: url,
     description: z.string(),
@@ -55,6 +58,23 @@ export const schema = z.object({
       video: media,
     })
   ),
+  services: z.array(z.object({ title: z.string(), description: z.string(), technologies: z.array(z.string()) })).default([]),
+  experience: z
+    .array(
+      z.object({
+        title: z.string(),
+        company: z.string(),
+        href: url,
+        logo: media.default(null),
+        kind: z.string().default(""),
+        location: z.string(),
+        dates: z.string(),
+        description: z.string(),
+        technologies: z.array(z.string()),
+      })
+    )
+    .default([]),
+  certifications: z.array(z.object({ title: z.string(), issuer: z.string(), issued: z.string(), href: url })).default([]),
   socials: z.array(z.object({ name: z.string(), url, icon: z.string(), navbar: z.boolean() })),
   sections: z.array(
     z.object({ key: z.string(), heading: z.string(), intro: z.string(), body: z.string(), visible: z.boolean() })

@@ -1,178 +1,275 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Icon } from "@/components/icon";
 import { ProjectCard } from "@/components/project-card";
-import { ResumeCard } from "@/components/resume-card";
-import { SkillIcon } from "@/components/skill-icon";
-import { Badge } from "@/components/ui/badge";
+import { CopyEmail } from "@/components/site/copy-email";
+import { Heading } from "@/components/site/heading";
+import { Hero } from "@/components/site/hero";
+import { JobCard, spans } from "@/components/site/job-card";
+import { Mascot } from "@/components/site/mascot";
+import { SectionBar } from "@/components/site/section-bar";
+import { ServiceCard } from "@/components/site/service-card";
+import { Voyage } from "@/components/site/voyage";
+import { ProjectList } from "@/components/site/project-list";
+import { SkillYard } from "@/components/site/skill-yard";
 import { Content, getContent, mediaUrl } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
+import { BadgeCheck } from "lucide-react";
 import Image from "next/image";
+import { Fragment } from "react";
 import Markdown from "react-markdown";
 
-const BLUR_FADE_DELAY = 0.04;
 type Section = Content["sections"][number];
 
-function Hero({ section, profile }: { section: Section; profile: Content["profile"] }) {
+const CHIPS = 8;
+
+/** Technologies shared by two or more projects, most used first. */
+function shared(projects: Content["projects"]) {
+  const seen = new Map<string, { name: string; count: number }>();
+  for (const project of projects) {
+    for (const name of project.technologies) {
+      const entry = seen.get(name.toLowerCase()) ?? { name, count: 0 };
+      entry.count += 1;
+      seen.set(name.toLowerCase(), entry);
+    }
+  }
+  return Array.from(seen.values())
+    .filter((entry) => entry.count > 1)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, CHIPS)
+    .map((entry) => entry.name);
+}
+
+function About({ section, content }: { section: Section; content: Content }) {
   return (
-    <section id="hero">
-      <div className="mx-auto w-full max-w-2xl space-y-8">
-        <div className="gap-2 flex justify-between">
-          <div className="flex-col flex flex-1 space-y-1.5">
-            <BlurFadeText
-              delay={BLUR_FADE_DELAY}
-              className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-              text={section.heading}
-            />
-            <BlurFadeText className="max-w-[600px] md:text-xl" delay={BLUR_FADE_DELAY} text={section.body} />
-          </div>
-          {profile.avatar && (
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Image
-                src={mediaUrl(profile.avatar.key)}
-                alt={profile.name}
-                width={112}
-                height={112}
-                priority
-                className="size-28 shrink-0 rounded-full border bg-muted object-cover"
-              />
-            </BlurFade>
-          )}
+    <section id="about" className="wrap grid gap-8 py-20 lg:grid-cols-[1fr_1.6fr] lg:py-28">
+      <div className="lg:sticky lg:top-32 lg:self-start">
+        <Heading heading={section.heading} intro={section.intro} />
+      </div>
+      <Markdown className="prose max-w-[68ch] text-pretty text-lg leading-relaxed text-foreground prose-a:font-bold">
+        {section.body || content.profile.summary}
+      </Markdown>
+    </section>
+  );
+}
+
+function Intro({ section }: { section: Section }) {
+  return (
+    <div className="space-y-4">
+      <Heading heading={section.heading} intro={section.intro} />
+      {section.body && <Markdown className="prose max-w-[65ch]">{section.body}</Markdown>}
+    </div>
+  );
+}
+
+const linked = (text: string, href: string) =>
+  href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+      {text}
+    </a>
+  ) : (
+    text
+  );
+
+function Education({ section, education }: { section: Section; education: Content["education"] }) {
+  if (!education.length) return null;
+  return (
+    <section id="education" className="wrap space-y-10 py-20 lg:py-24">
+      <Intro section={section} />
+      <Voyage
+        stops={education.map((item, i) => ({
+          key: `${i}-${item.school}`,
+          badge: item.logo && <Image src={mediaUrl(item.logo.key)} alt="" width={48} height={48} className="size-10 rounded-sm bg-white object-contain" />,
+          body: (
+            <div className="grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-x-6">
+              <h3 className="text-lg font-bold sm:text-xl">{linked(item.school, item.href)}</h3>
+              <p className="font-bold tabular-nums sm:text-right">{[item.start, item.end].filter(Boolean).join(" - ")}</p>
+              <p className="text-muted-foreground">{item.degree}</p>
+            </div>
+          ),
+        }))}
+      />
+    </section>
+  );
+}
+
+// A list stays off the page, heading and all, until the admin has something in it.
+function Services({ section, services }: { section: Section; services: Content["services"] }) {
+  if (!services.length) return null;
+  return (
+    <section id="services" className="wrap space-y-10 py-20 lg:py-24">
+      <Intro section={section} />
+      <ul className="cargo grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((service, i) => (
+          <ServiceCard key={`${i}-${service.title}`} {...service} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Experience({ section, content }: { section: Section; content: Content }) {
+  const jobs = content.experience;
+  if (!jobs.length) return null;
+  const widths = spans(jobs);
+  return (
+    <section id="experience" className="wrap space-y-10 py-20 lg:py-24">
+      <Intro section={section} />
+      <ul className="jobs cargo grid gap-5">
+        {jobs.map((job, i) => (
+          <JobCard key={i} job={job} icons={content.skillIcons} span={widths[i]} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Certifications({ section, certifications }: { section: Section; certifications: Content["certifications"] }) {
+  if (!certifications.length) return null;
+  return (
+    <section id="certifications" className="wrap space-y-10 py-20 lg:py-24">
+      <Intro section={section} />
+      <ul className="cargo grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {certifications.map((item, i) => (
+          <li key={`${i}-${item.title}`}>
+            <div className="box paint-1 h-full p-1.5">
+              <div className="flex h-full flex-col gap-2 rounded-sm border-2 border-dashed bg-card p-4 text-card-foreground">
+                <h3 className="display text-xl">{item.title}</h3>
+                <p className="font-semibold">{item.issuer}</p>
+                <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+                  <span className="font-bold tabular-nums text-muted-foreground">{item.issued}</span>
+                  {item.href && (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="btn bg-primary text-primary-foreground" aria-label={`Verify ${item.title}`}>
+                      <BadgeCheck className="size-4" />
+                      Verify
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Skills({ section, content }: { section: Section; content: Content }) {
+  if (!content.skills.length) return null;
+  const technologies = new Set(content.projects.flatMap((p) => p.technologies.map((t) => t.toLowerCase())));
+  // Filtering needs the project list to be on the page.
+  const listed = content.sections.some((s) => s.key === "projects" && s.visible);
+  const used = listed ? content.skills.filter((s) => technologies.has(s.toLowerCase())) : [];
+  return (
+    <section id="skills" className="wrap space-y-6 py-20 lg:py-24">
+      <Heading heading={section.heading} intro={section.intro} />
+      {section.body && <Markdown className="prose max-w-[65ch]">{section.body}</Markdown>}
+      <SkillYard skills={content.skills} icons={content.skillIcons} used={used} />
+    </section>
+  );
+}
+
+function Projects({ section, projects }: { section: Section; projects: Content["projects"] }) {
+  if (!projects.length) return null;
+  return (
+    <section id="projects" className="wrap space-y-8 py-20 lg:py-24">
+      <div className="space-y-4">
+        <Heading heading={section.heading} intro={section.intro} />
+        <Markdown className="prose max-w-[60ch] text-lg text-muted-foreground">{section.body}</Markdown>
+      </div>
+      <ProjectList
+        chips={shared(projects)}
+        items={projects.map((project, i) => ({
+          key: `${i}-${project.title}`,
+          technologies: project.technologies.map((t) => t.toLowerCase()),
+          card: <ProjectCard project={project} />,
+        }))}
+      />
+    </section>
+  );
+}
+
+/** The last port: open water. */
+function Contact({ section, content }: { section: Section; content: Content }) {
+  return (
+    <section id="contact" className="on-sea relative mt-16 bg-background pb-24 pt-20 text-foreground">
+      {/* A tug crosses the water as the visitor arrives. */}
+      <svg className="tug" viewBox="0 0 64 36" aria-hidden>
+        <path d="M2 20h60l-8 14H10Z" className="fill-accent" />
+        <path d="M18 8h20v12H18ZM42 2h7v18h-7Z" className="fill-muted-foreground" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-full h-6 overflow-hidden" aria-hidden>
+        <div className="wave h-6" />
+      </div>
+      <div className="wrap space-y-8">
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+          {section.heading && <h2 className="mark display min-w-0 text-[clamp(2.75rem,1.2rem+6.5vw,6rem)]">{section.heading}</h2>}
+          {section.intro && <span className="font-semibold opacity-80">{section.intro}</span>}
         </div>
+        <Markdown className="max-w-[55ch] text-xl leading-relaxed [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4">{section.body}</Markdown>
+        {content.profile.email && <CopyEmail email={content.profile.email} />}
+        <ul className="flex flex-wrap gap-3">
+          {content.socials.map((social) => (
+            <li key={social.name}>
+              <a href={social.url} target={social.url.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="btn btn-line">
+                <Icon name={social.icon} className="size-4" />
+                {social.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-function SectionTitle({ section }: { section: Section }) {
-  return <h2 className="text-xl font-bold">{section.heading}</h2>;
-}
-
-/** The centred heading used above projects and contact. */
-function Banner({ section, children }: { section: Section; children?: React.ReactNode }) {
-  return (
-    <div className="space-y-3 text-center">
-      {section.intro && (
-        <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-          {section.intro}
-        </div>
-      )}
-      <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">{section.heading}</h2>
-      {children}
-    </div>
-  );
-}
-
-const bannerText = "mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed";
-
 function render(section: Section, content: Content) {
   switch (section.key) {
     case "hero":
-      return <Hero section={section} profile={content.profile} />;
+      return <Hero section={section} content={content} />;
     case "about":
-      return (
-        <section id="about">
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <SectionTitle section={section} />
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
-              {section.body || content.profile.summary}
-            </Markdown>
-          </BlurFade>
-        </section>
-      );
+      return <About section={section} content={content} />;
+    case "services":
+      return <Services section={section} services={content.services} />;
+    case "experience":
+      return <Experience section={section} content={content} />;
+    case "certifications":
+      return <Certifications section={section} certifications={content.certifications} />;
     case "education":
-      return (
-        <section id="education">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <SectionTitle section={section} />
-            {content.education.map((item, id) => (
-              <BlurFade key={item.school} delay={BLUR_FADE_DELAY * 8 + id * 0.05}>
-                <ResumeCard
-                  href={item.href}
-                  logoUrl={item.logo ? mediaUrl(item.logo.key) : ""}
-                  altText={item.school}
-                  title={item.school}
-                  subtitle={item.degree}
-                  period={`${item.start} - ${item.end}`}
-                />
-              </BlurFade>
-            ))}
-          </div>
-        </section>
-      );
+      return <Education section={section} education={content.education} />;
     case "skills":
-      return (
-        <section id="skills">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <SectionTitle section={section} />
-            <div className="flex flex-wrap gap-1">
-              {content.skills.map((skill, id) => (
-                <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                  <Badge>
-                    {content.skillIcons[skill] && <SkillIcon src={content.skillIcons[skill]} />}
-                    {skill}
-                  </Badge>
-                </BlurFade>
-              ))}
-            </div>
-          </div>
-        </section>
-      );
+      return <Skills section={section} content={content} />;
     case "projects":
-      return (
-        <section id="projects">
-          <div className="space-y-12 w-full py-12">
-            <Banner section={section}>
-              <p className={bannerText}>{section.body}</p>
-            </Banner>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
-              {content.projects.map((project, id) => (
-                <BlurFade key={`${id}-${project.title}`} delay={BLUR_FADE_DELAY * 12 + id * 0.05}>
-                  <ProjectCard
-                    href={project.href}
-                    title={project.title}
-                    description={project.description}
-                    dates={project.dates}
-                    tags={project.technologies}
-                    image={project.image ? mediaUrl(project.image.key) : undefined}
-                    video={project.video ? mediaUrl(project.video.key) : undefined}
-                    poster={project.video?.posterKey ? mediaUrl(project.video.posterKey) : undefined}
-                    links={project.links.map((link) => ({
-                      ...link,
-                      icon: <Icon name={link.type === "Source" ? "github" : "globe"} className="size-3" />,
-                    }))}
-                  />
-                </BlurFade>
-              ))}
-            </div>
-          </div>
-        </section>
-      );
+      return <Projects section={section} projects={content.projects} />;
     case "contact":
-      return (
-        <section id="contact">
-          <div className="grid items-center justify-center gap-4 px-4 md:px-6 w-full py-12">
-            <Banner section={section}>
-              <Markdown className={`${bannerText} [&_a]:text-blue-700 dark:[&_a]:text-blue-400 [&_a]:underline`}>{section.body}</Markdown>
-            </Banner>
-          </div>
-        </section>
-      );
+      return <Contact section={section} content={content} />;
     default:
       return null;
   }
 }
 
+export async function generateMetadata() {
+  return pageMeta(await getContent(), { path: "" });
+}
+
 export default async function Page() {
   const content = await getContent();
+  // A list with nothing in it draws nothing, so it gets no link either.
+  // The mascot is a switch in the admin's sections, not a block of the page.
+  const mascot = content.sections.find((s) => s.key === "mascot" && s.visible);
+  const sections = content.sections.filter(({ key, visible }) => {
+    const list = content[key as keyof Content];
+    return key !== "mascot" && visible && !(Array.isArray(list) && !list.length);
+  });
+  // The bar lists what follows the hero, in the admin's own words.
+  const links = sections.filter((s) => s.key !== "hero" && (s.intro || s.heading)).map((s) => ({ key: s.key, label: s.intro || s.heading }));
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10">
-      {content.sections
-        .filter((section) => section.visible)
-        .map((section) => (
-          <div key={section.key}>{render(section, content)}</div>
-        ))}
+    <main className="min-h-[100dvh]">
+      {sections.map((section, i) => (
+        <Fragment key={section.key}>
+          {render(section, content)}
+          {i === 0 && links.length > 1 && <SectionBar links={links} />}
+          {i === 0 && mascot && <Mascot name={mascot.heading} />}
+        </Fragment>
+      ))}
     </main>
   );
 }

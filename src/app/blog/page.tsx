@@ -1,49 +1,36 @@
-import BlurFade from "@/components/magicui/blur-fade";
 import { getBlogPosts } from "@/data/blog";
 import { getContent } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
+// Not offered to search engines until there is something to read.
 export async function generateMetadata() {
-  const page = (await getContent()).pages.find((p) => p.key === "blog");
-  return { title: page?.title, description: page?.description };
+  const content = await getContent();
+  const page = content.pages.find((p) => p.key === "blog");
+  const index = (await getBlogPosts()).length > 0;
+  return pageMeta(content, { title: page?.title, description: page?.description, path: "/blog", index });
 }
-
-const BLUR_FADE_DELAY = 0.04;
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
   const page = (await getContent()).pages.find((p) => p.key === "blog");
 
   return (
-    <section>
-      <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="font-medium text-2xl mb-8 tracking-tighter">{page?.title}</h1>
-      </BlurFade>
+    <main className="wrap max-w-3xl space-y-8 py-12 lg:py-16">
+      <h1 className="title">{page?.title}</h1>
       {posts.length === 0 && <p className="text-muted-foreground">No posts yet.</p>}
-      {posts
-        .sort((a, b) => {
-          if (
-            new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-          ) {
-            return -1;
-          }
-          return 1;
-        })
-        .map((post, id) => (
-          <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
-            <Link
-              className="flex flex-col space-y-1 mb-4"
-              href={`/blog/${post.slug}`}
-            >
-              <div className="w-full flex flex-col">
-                <p className="tracking-tight">{post.metadata.title}</p>
-                <p className="h-6 text-xs text-muted-foreground">
-                  {post.metadata.publishedAt}
-                </p>
-              </div>
-            </Link>
-          </BlurFade>
-        ))}
-    </section>
+      <ul className="space-y-3">
+        {posts
+          .sort((a, b) => (new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1))
+          .map((post) => (
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}`} className="block rounded border-2 bg-card p-5 hover:border-foreground">
+                <p className="text-lg font-bold">{post.metadata.title}</p>
+                <p className="text-sm text-muted-foreground">{post.metadata.publishedAt}</p>
+              </Link>
+            </li>
+          ))}
+      </ul>
+    </main>
   );
 }

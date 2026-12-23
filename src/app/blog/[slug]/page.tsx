@@ -1,4 +1,7 @@
+import "../../blog.css";
 import { getBlogPosts } from "@/data/blog";
+import { getContent } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -15,19 +18,22 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await find(params);
-  return { title: post?.metadata.title, description: post?.metadata.summary };
+  if (!post) return {};
+  return pageMeta(await getContent(), { title: post.metadata.title, description: post.metadata.summary, path: `/blog/${post.slug}` });
 }
 
 export default async function PostPage({ params }: Props) {
   const post = await find(params);
   if (!post) notFound();
   return (
+    <main className="wrap max-w-3xl py-12 lg:py-16">
     <article>
-      <h1 className="font-medium text-2xl tracking-tighter">{post.metadata.title}</h1>
-      <p className="mb-8 text-xs text-muted-foreground">{post.metadata.publishedAt}</p>
+      <h1 className="display text-4xl">{post.metadata.title}</h1>
+      <p className="mb-8 mt-2 text-sm text-muted-foreground">{post.metadata.publishedAt}</p>
       {/* Built from this repository's own Markdown files; raw HTML in them is dropped. */}
       {/* nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml */}
-      <div className="prose dark:prose-invert" dangerouslySetInnerHTML={{ __html: post.source }} />
+      <div className="prose" dangerouslySetInnerHTML={{ __html: post.source }} />
     </article>
+    </main>
   );
 }

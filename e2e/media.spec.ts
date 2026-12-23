@@ -41,7 +41,8 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("name and photo are visible", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#hero")).toContainText("Hi, I'm");
+    // The words are the admin's; only their presence is checked.
+    await expect(page.locator("#hero h1")).toContainText(/\S/);
     await expect(page.locator("#hero img")).toBeVisible();
     await expect(page.locator("#hero span").first()).toHaveCSS("opacity", "1");
   });

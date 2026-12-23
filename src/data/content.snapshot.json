@@ -101,7 +101,9 @@
       "width": null,
       "height": null,
       "posterKey": null
-    }
+    },
+    "role": "",
+    "availability": ""
   },
   "skills": [
     "AWS",
@@ -749,6 +751,20 @@
       "visible": true
     },
     {
+      "key": "services",
+      "heading": "What I do",
+      "intro": "",
+      "body": "",
+      "visible": true
+    },
+    {
+      "key": "experience",
+      "heading": "Experience",
+      "intro": "",
+      "body": "",
+      "visible": true
+    },
+    {
       "key": "education",
       "heading": "Education",
       "intro": "",
@@ -759,7 +775,7 @@
       "key": "skills",
       "heading": "Skills",
       "intro": "",
-      "body": "",
+      "body": "Select a painted container to see the projects that use it.",
       "visible": true
     },
     {
@@ -770,10 +786,24 @@
       "visible": true
     },
     {
+      "key": "certifications",
+      "heading": "Certifications",
+      "intro": "",
+      "body": "",
+      "visible": true
+    },
+    {
       "key": "contact",
       "heading": "Get in Touch",
       "intro": "Contact",
       "body": "Ready to collaborate? Feel free to reach out [on Twitter/X](https://twitter.com/Chirag_S_kotian) for DevOps consulting, infrastructure automation, or full-stack development projects. I'm always excited to discuss innovative solutions and new opportunities!",
+      "visible": true
+    },
+    {
+      "key": "mascot",
+      "heading": "Cloud Hero",
+      "intro": "",
+      "body": "",
       "visible": true
     }
   ],
@@ -801,6 +831,11 @@
       "description": "My thoughts on Full Stack Blockchain development, life, and more."
     },
     {
+      "key": "not-found",
+      "title": "Page not found",
+      "description": "Nothing is docked at this address."
+    },
+    {
       "key": "projects",
       "title": "",
       "description": ""
@@ -810,5 +845,59 @@
       "title": "Resume Preview",
       "description": "DevOps Engineer & Full Stack Developer"
     }
-  ]
+  ],
+  "services": [],
+  "experience": [
+    {
+      "title": "DevOps Engineer",
+      "company": "SirpiDataScience",
+      "href": "https://in.linkedin.com/company/sirpidatascience",
+      "logo": null,
+      "kind": "Full-time",
+      "location": "Bengaluru, Karnataka, India · On-site",
+      "dates": "Nov 2026 - Present",
+      "description": "Working on cloud infrastructure, DevOps automation, and production environments, with a focus on reliability, scalability, and operational efficiency.\n\n- Managing Linux-based server infrastructure, cloud environments, and system administration.\n- Deploying, managing, and troubleshooting containerized applications using Docker and Docker Compose.\n- Working with Kubernetes for container orchestration and deployment management.\n- Building and maintaining CI/CD workflows to streamline application delivery.\n- Monitoring infrastructure health, service availability, and system performance.\n- Managing networking, server connectivity, reverse proxies, and secure remote access.\n- Automating infrastructure operations and repetitive administrative tasks.\n- Troubleshooting deployment failures, connectivity issues, and production infrastructure problems.\n- Collaborating with development teams to improve deployment workflows and operational reliability.",
+      "technologies": [
+        "Linux",
+        "Docker",
+        "Docker Compose",
+        "Kubernetes",
+        "CI/CD",
+        "Networking",
+        "Infrastructure Automation"
+      ]
+    },
+    {
+      "title": "DevOps Intern",
+      "company": "SirpiDataScience",
+      "href": "https://in.linkedin.com/company/sirpidatascience",
+      "logo": null,
+      "kind": "Internship",
+      "location": "Bengaluru, Karnataka, India",
+      "dates": "May 2026 - Oct 2026",
+      "description": "- Assisted in managing cloud infrastructure and server environments to ensure optimal performance.\n- Gained hands-on experience with Docker and Kubernetes for effective containerization and orchestration.\n- Supported deployment of both frontend and backend applications while troubleshooting networking issues.",
+      "technologies": [
+        "Docker",
+        "Kubernetes",
+        "DevOps",
+        "DevSecOps"
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Feelitbuy Innovations",
+      "href": "",
+      "logo": null,
+      "kind": "Part-time",
+      "location": "Karkal, Karnataka, India · Hybrid",
+      "dates": "Jan 2026 - May 2026",
+      "description": "- Building and shipping production-ready Flutter applications with real users\n- Architecting scalable backend systems and cloud infrastructure\n- Developing secure APIs, authentication systems, and real-time features\n- Managing end-to-end product lifecycle from development to deployment\n- Improving performance, reducing latency, and ensuring high availability\n- Working across mobile, backend, and cloud as a full-stack engineer",
+      "technologies": [
+        "Flutter",
+        "DevOps",
+        "Back-End Web Development"
+      ]
+    }
+  ],
+  "certifications": []
 }

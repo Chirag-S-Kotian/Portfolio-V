@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 
 // A picture linked from the admin. Any host and SVG are allowed, so this is a plain <img>.
 // If it cannot be shown, the badge keeps just its name.
-export function SkillIcon({ src }: { src: string }) {
+export function SkillIcon({ src, fallback = null }: { src: string; fallback?: React.ReactNode }) {
   const [broken, setBroken] = useState<string>();
   // The picture may have failed before the page's script started.
   const check = useCallback(
@@ -13,7 +13,7 @@ export function SkillIcon({ src }: { src: string }) {
     },
     [src],
   );
-  if (broken === src) return null;
+  if (broken === src) return fallback;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

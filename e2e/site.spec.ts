@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { tenure } from "../src/lib/tenure";
 
 const local = (url: string, base: string) => new URL(new URL(url).pathname, base).href;
 
@@ -42,4 +43,25 @@ test("manifest icons, share images and verification file load", async ({ page, r
     new URL("/google2a49076c7ca6a73e.html", baseURL).href,
   ];
   for (const url of urls) expect((await request.get(url)).status(), url).toBe(200);
+});
+
+test("every sitemap page names itself as canonical and has its own title", async ({ request, baseURL }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const titles = new Set<string>();
+  for (const [, url] of Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g))) {
+    const html = await (await request.get(local(url, baseURL!))).text();
+    const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1] ?? "";
+    expect(new URL(canonical).href).toBe(new URL(url).href);
+    titles.add(html.match(/<title>(.*?)<\/title>/)![1]);
+  }
+  expect(titles.size).toBe(Array.from(xml.matchAll(/<loc>/g)).length);
+});
+
+test("time at a company counts both end months, overlaps once, and gives up on odd dates", () => {
+  const time = (...dates: string[]) => tenure(dates.map((d) => ({ dates: d })));
+  expect(time("May 2026 - Oct 2026")).toBe("6 mo");
+  expect(time("Jan 2025 - Dec 2025")).toBe("1 yr");
+  expect(time("Jan 2025 - Mar 2025", "Mar 2025 - Jun 2025")).toBe("6 mo");
+  expect(time("Summer 2025")).toBe("");
+  expect(time("Jun 2025 - Jan 2025")).toBe("");
 });

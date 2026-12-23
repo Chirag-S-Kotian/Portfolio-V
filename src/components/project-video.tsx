@@ -3,8 +3,10 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-// Downloads nothing until half visible. No autoplay with reduced motion or Save-Data.
-export function ProjectVideo({ src, poster, title }: { src: string; poster?: string; title: string }) {
+// Plays only while half visible, and never by itself with reduced motion or Save-Data.
+type Props = { src: string; poster?: string; title: string };
+
+export function ProjectVideo({ src, poster, title }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -38,19 +40,20 @@ export function ProjectVideo({ src, poster, title }: { src: string; poster?: str
         ref={ref}
         src={src}
         poster={poster}
-        preload="none"
+        // Without a poster the box would stay blank until played.
+        preload={poster ? "none" : "metadata"}
         loop
         muted
         playsInline
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="h-40 w-full bg-muted object-cover object-top"
+        className="aspect-video w-full bg-muted object-cover object-top"
       />
       <button
         type="button"
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${title} preview`}
-        className="absolute bottom-2 right-2 grid size-8 place-items-center rounded-full bg-background/80"
+        className="absolute bottom-2 right-2 z-10 grid size-10 place-items-center rounded bg-black/65 text-white"
       >
         {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
       </button>

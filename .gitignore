@@ -27,8 +27,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.local
+# env files and local tool settings
+.env*
+.claude/
+.impeccable/
 
 # vercel
 .vercel

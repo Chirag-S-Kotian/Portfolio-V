@@ -2,153 +2,1181 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The harbour in steel, fog and one signal orange. Every colour on the site comes from here. */
 @layer base {
-    :root {
-      --background: 0 0% 100%;
-      --foreground: 210 11.1% 3.53%;
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 216 40% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 40% 10%;
+    --muted: 210 18% 93%;
+    --muted-foreground: 215 14% 36%;
+    --border: 212 16% 84%;
+    --input: 214 10% 50%;
+    --primary: 216 40% 10%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 16 86% 40%;
+    --accent-foreground: 0 0% 100%;
+    --link: 212 76% 34%;
+    --ring: 212 84% 42%;
 
-      --card: 0 0% 100%;
-      --card-foreground: 210 11.1% 3.53%;
-
-      --popover: 0 0% 100%;
-      --popover-foreground: 210 11.1% 3.53%;
-
-      --primary: 0 0% 9%;
-      --primary-foreground: 0 0% 98%;
-
-      --secondary: 0 0% 96.1%;
-      --secondary-foreground: 0 0% 9%;
-
-      --muted: 0 0% 96.1%;
-      --muted-foreground: 0 0% 45.1%;
-
-      --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-
-      --destructive: 0 84.2% 60.2%;
-      --destructive-foreground: 0 0% 98%;
-
-      --border: 0 0% 89.8%;
-      --input: 0 0% 89.8%;
-      --ring: 0 0% 3.9%;
-
-      --radius: 0.5rem;
-    }
-
-    .dark {
-      --background: 210 11.1% 3.53%;
-      --foreground: 0 0% 98%;
-
-      --card: 210 11.1% 3.53%;
-      --card-foreground: 0 0% 98%;
-
-      --popover: 210 11.1% 3.53%;
-      --popover-foreground: 0 0% 98%;
-
-      --primary: 0 0% 98%;
-      --primary-foreground: 0 0% 9%;
-
-      --secondary: 0 0% 14.9%;
-      --secondary-foreground: 0 0% 98%;
-
-      --muted: 0 0% 14.9%;
-      --muted-foreground: 0 0% 63.9%;
-
-      --accent: 0 0% 14.9%;
-      --accent-foreground: 0 0% 98%;
-
-      --destructive: 0 62.8% 30.6%;
-      --destructive-foreground: 0 0% 98%;
-
-      --border: 0 0% 14.9%;
-      --input: 0 0% 14.9%;
-      --ring: 0 0% 83.1%;
-    }
+    --sky: 208 38% 88%;
+    --sky-low: 204 30% 96%;
+    --sea: 206 60% 16%;
+    --sea-far: 204 36% 38%;
+    --sea-ink: 200 24% 96%;
+    --hull: 216 40% 14%;
+    --steel: 215 16% 30%;
+    --orb: 40 40% 90%;
   }
 
-  @layer base {
-    * {
-      @apply border-border;
-    }
-    body {
-      @apply bg-background text-foreground;
+  .dark {
+    --background: 218 34% 6%;
+    --foreground: 210 20% 94%;
+    --card: 217 26% 10%;
+    --card-foreground: 210 20% 94%;
+    --muted: 216 20% 15%;
+    --muted-foreground: 213 13% 68%;
+    --border: 216 18% 20%;
+    --input: 214 12% 52%;
+    --primary: 210 20% 94%;
+    --primary-foreground: 216 48% 10%;
+    --accent: 22 92% 64%;
+    --accent-foreground: 216 48% 10%;
+    --link: 206 84% 74%;
+    --ring: 22 92% 64%;
+
+    --sky: 220 48% 7%;
+    --sky-low: 214 42% 15%;
+    --sea: 210 50% 13%;
+    --sea-far: 208 36% 26%;
+    --sea-ink: 205 20% 92%;
+    --hull: 216 45% 5%;
+    --steel: 213 14% 46%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+    font-size: clamp(1rem, min(0.5rem + 0.55vw, 1.95svh), 1.375rem);
+    overflow-x: clip;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
     }
   }
-
-  h3 code {
-    @apply !text-lg md:!text-xl;
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    /* Anything typed in the admin must fit: one long word breaks rather than widening the page. */
+    overflow-wrap: anywhere;
   }
-  
-  pre {
-    @apply !px-0 rounded-lg overflow-x-auto py-4
+  ::selection {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
-   
-  pre [data-line] {
-    @apply px-4
+  /* Hover colours ease in; not while the theme itself is changing. */
+  :where(html:not([data-theming]) :is(a, button, summary)) {
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   }
-
-  code {
-    @apply text-sm md:text-base !leading-loose;
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
-  
-  pre > code {
-    counter-reset: line;
-  }
-  
-  code[data-theme*=" "],
-  code[data-theme*=" "] span {
-    color: var(--shiki-light);
-    background-color: var(--shiki-light-bg);
-  }
-   
-  @media (prefers-color-scheme: dark) {
-    code[data-theme*=" "],
-    code[data-theme*=" "] span {
-      color: var(--shiki-dark);
-      background-color: var(--shiki-dark-bg);
-    }
-  }
-  
-  code[data-line-numbers] {
-    counter-reset: line;
-  }
-  
-  code[data-line-numbers] > [data-line]::before {
-    counter-increment: line;
-    content: counter(line);
-    @apply inline-block w-4 mr-4 text-right text-gray-500;
-  }
- 
-  code {
-    counter-reset: line;
-  }
- 
-  code > [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
- 
-  /* Other styling */
-  display: inline-block;
-  width: 1rem;
-  margin-right: 2rem;
-  text-align: right;
-  color: gray;
 }
- 
-code[data-line-numbers-max-digits="2"] > [data-line]::before {
-  width: 2rem;
+
+/* Text written in the admin takes its colours from the theme, day and night. */
+.prose {
+  --tw-prose-body: hsl(var(--foreground));
+  --tw-prose-headings: hsl(var(--foreground));
+  --tw-prose-bold: hsl(var(--foreground));
+  --tw-prose-links: hsl(var(--link));
+  --tw-prose-bullets: hsl(var(--muted-foreground));
+  --tw-prose-counters: hsl(var(--muted-foreground));
+  --tw-prose-quotes: hsl(var(--foreground));
+  --tw-prose-code: hsl(var(--foreground));
+  --tw-prose-pre-code: hsl(var(--foreground));
+  --tw-prose-pre-bg: hsl(var(--muted));
+  --tw-prose-hr: hsl(var(--border));
 }
- 
-code[data-line-numbers-max-digits="3"] > [data-line]::before {
-  width: 3rem;
+/* The sea is dark in both themes, so whatever sits on it takes its ink. */
+.on-sea {
+  --foreground: var(--sea-ink);
+  --background: var(--sea);
+  --ring: 22 92% 64%;
 }
+
+/* Outside the layers so Tailwind keeps them. Orange signals, navy builds, fog is cargo. */
+.paint-0 {
+  --paint: var(--accent);
+  --on: var(--accent-foreground);
+}
+.paint-1 {
+  --paint: 214 52% 24%;
+  --on: 0 0% 100%;
+}
+.paint-2 {
+  --paint: 210 14% 86%;
+  --on: 216 48% 10%;
+}
+.dark .paint-1 {
+  --paint: 214 36% 27%;
+}
+.dark .paint-2 {
+  --paint: 212 12% 72%;
+}
+/* White diagrams glare at night. */
+.dark [data-doors] :is(img, video) {
+  filter: brightness(0.9);
+}
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Container lettering: wide and heavy. */
+  .display {
+    font-stretch: 110%;
+    font-weight: 720;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .title {
+    @apply display text-4xl sm:text-5xl lg:text-6xl;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded px-5 text-sm font-semibold transition-[transform,background-color,color] duration-200 active:translate-y-px;
+  }
+  .btn-solid {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+  .btn-solid:hover {
+    filter: brightness(1.1);
+  }
+  .btn-line {
+    border: 2px solid currentColor;
+  }
+  .btn-line:hover {
+    background: hsl(var(--foreground));
+    border-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  /* One shipping container: corrugated steel, four corner castings. Paint sets --paint and --on. */
+  .box {
+    --casting: rgb(0 0 0 / 0.36);
+    background-color: hsl(var(--paint));
+    color: hsl(var(--on));
+    background-image:
+      linear-gradient(var(--casting) 0 0),
+      linear-gradient(var(--casting) 0 0),
+      linear-gradient(var(--casting) 0 0),
+      linear-gradient(var(--casting) 0 0),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.04) 0 3px, transparent 3px 8px, rgb(0 0 0 / 0.05) 8px 11px, transparent 11px 14px);
+    background-position: left top, right top, left bottom, right bottom, 0 0;
+    background-size: 8px 5px, 8px 5px, 8px 5px, 8px 5px, auto;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    border: 1px solid rgb(0 0 0 / 0.18);
+    border-radius: 3px;
+  }
+  /* ---------- Hero scene ---------- */
+  .harbour {
+    view-timeline: --hero block;
+    --rig: clamp(19rem, 44svh, 24rem);
+    background: linear-gradient(hsl(var(--sky)) 40%, hsl(var(--sky-low)));
+    color: hsl(var(--foreground));
+  }
+  .orb {
+    position: absolute;
+    left: 55%;
+    top: 1.25rem;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset -0.9rem -0.6rem 0 0 hsl(var(--orb));
+  }
+  .stars {
+    position: absolute;
+    inset: 0 0 40% 0;
+    display: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 120px 90px, #fff, transparent),
+      radial-gradient(1px 1px at 200px 20px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 260px 150px, #fff, transparent);
+    background-size: 310px 210px;
+    opacity: 0.6;
+  }
+  .dark .stars {
+    display: block;
+  }
+
+  .crane {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4.5rem 1rem 0.5rem;
+    /* The jib runs off the screen; the cables stop at it. */
+    clip-path: inset(0 -100vw -2rem);
+  }
+  .jib {
+    position: absolute;
+    inset: 0 -100vw auto;
+    z-index: 1;
+    height: 1.5rem;
+    border-block: 2px solid hsl(var(--steel));
+    background:
+      repeating-linear-gradient(60deg, transparent 0 12px, hsl(var(--steel)) 12px 15px),
+      repeating-linear-gradient(-60deg, transparent 0 12px, hsl(var(--steel)) 12px 15px),
+      /* Sky behind the lattice, so the cables end at the beam. */
+      hsl(var(--sky));
+  }
+  .trolley {
+    position: absolute;
+    top: 1.4rem;
+    left: 50%;
+    z-index: 2;
+    width: 5rem;
+    height: 1rem;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background: hsl(var(--steel));
+  }
+  .lower,
+  .sway {
+    transform-origin: 50% -4.5rem;
+  }
+  .rig {
+    position: relative;
+    margin-inline: auto;
+    width: min(var(--rig), 100%);
+  }
+  .rig::before,
+  .rig::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    width: 3px;
+    height: 30rem;
+    background: hsl(var(--steel));
+  }
+  .rig::before {
+    left: calc(50% - 2.2rem);
+  }
+  .rig::after {
+    right: calc(50% - 2.2rem);
+  }
+  .spreader {
+    height: 0.6rem;
+    margin-inline: 12%;
+    border-radius: 2px;
+    background: hsl(var(--steel));
+  }
+
+  .sea {
+    position: relative;
+    height: 9.5rem;
+  }
+  .wave {
+    position: absolute;
+    left: 0;
+    right: -240px;
+    bottom: 0;
+    background: hsl(var(--sea));
+    -webkit-mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C40 0 80 0 120 12s80 12 120 0V24H0Z'/%3E%3C/svg%3E") repeat-x top left / 240px 24px,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - 23px) no-repeat;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C40 0 80 0 120 12s80 12 120 0V24H0Z'/%3E%3C/svg%3E") repeat-x top left / 240px 24px,
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - 23px) no-repeat;
+  }
+  .wave-far {
+    height: 6rem;
+    background: hsl(var(--sea-far));
+  }
+  .wave-near {
+    height: 3.25rem;
+    z-index: 2;
+  }
+  .ship {
+    position: absolute;
+    bottom: 1.4rem;
+    right: max(1.25rem, calc(50% - 34rem));
+    z-index: 1;
+    width: min(34rem, calc(100% - 2.5rem));
+  }
+  @media (min-width: 640px) {
+    .ship {
+      right: max(2rem, calc(50% - 34rem));
+    }
+  }
+  @media (min-width: 1024px) {
+    .crane {
+      padding-inline: 0;
+    }
+    .jib {
+      left: -3rem;
+    }
+  }
+  .hull {
+    display: block;
+    width: 100%;
+    height: 3.5rem;
+    overflow: visible;
+  }
+
+  .door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 50%;
+    pointer-events: none;
+    backface-visibility: hidden;
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .door::after {
+    /* Locking bar. */
+    content: "";
+    position: absolute;
+    top: 6%;
+    bottom: 6%;
+    width: 5px;
+    border-radius: 3px;
+    background: rgb(0 0 0 / 0.45);
+  }
+  .door-l {
+    left: 0;
+    transform-origin: left;
+    transform: perspective(900px) rotateY(-108deg);
+  }
+  .door-r {
+    right: 0;
+    transform-origin: right;
+    transform: perspective(900px) rotateY(108deg);
+  }
+  .door-l::after {
+    right: 14%;
+  }
+  .door-r::after {
+    left: 14%;
+  }
+  [data-shut] .door {
+    transform: none;
+    transition: none;
+  }
+
+  .voyage-ship {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .lower {
+    animation: lower 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .sway {
+    animation: sway 7s ease-in-out 1.4s infinite;
+  }
+  .ship {
+    animation: sail-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .bob {
+    animation: bob 4.5s ease-in-out infinite;
+  }
+  .wave-far {
+    animation: drift 11s linear infinite reverse;
+  }
+  .wave-near {
+    animation: drift 7s linear infinite;
+  }
   .rise {
-    animation: rise 0.4s ease-out backwards;
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  /* Scroll drives these where the browser can; elsewhere they simply rest. */
+  @supports (animation-timeline: view()) {
+    .depart {
+      animation: depart linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .voyage {
+      view-timeline: --voyage block;
+    }
+    .voyage-ship {
+      display: block;
+      animation: voyage linear both;
+      animation-timeline: --voyage;
+      animation-range: cover 25% cover 75%;
+    }
+  }
+}
+
+/* Ambient loops stop on request and off screen. */
+[data-still] :is(.sway, .bob, .wave-far, .wave-near),
+[data-away] :is(.sway, .bob, .wave-far, .wave-near) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+  .door {
+    display: none;
+  }
+}
+
+@keyframes lower {
+  from {
+    transform: translateY(-85%);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(0.6deg);
+  }
+  75% {
+    transform: rotate(-0.6deg);
+  }
+}
+@keyframes sail-in {
+  from {
+    transform: translateX(60vw);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(5px) rotate(-0.5deg);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-240px);
   }
 }
 @keyframes rise {
   from {
-    transform: translateY(8px);
+    transform: translateY(14px);
+  }
+}
+@keyframes depart {
+  to {
+    transform: translateX(-30vw);
+  }
+}
+@keyframes voyage {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Day to night spreads from the switch. */
+html[data-theming]::view-transition-old(root) {
+  animation: none;
+}
+html[data-theming]::view-transition-new(root) {
+  animation: reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--x) var(--y));
+  }
+}
+html:not([data-theming]) header {
+  view-transition-name: site-nav;
+}
+html:not([data-theming]) .to-top {
+  view-transition-name: to-top;
+}
+html[data-filtering] [data-card] {
+  view-transition-name: var(--vt);
+}
+
+/* ---------- Services: containers that turn over ---------- */
+.flip {
+  position: relative;
+}
+.flip-inner {
+  display: grid;
+  height: 100%;
+}
+.flip-button {
+  display: none;
+}
+/* Turning needs scripts and motion; otherwise both sides simply show, one under the other. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .flip {
+    perspective: 1100px;
+  }
+  .flip-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    transition: visibility 0s 0.25s;
+  }
+  .flip-back {
+    visibility: hidden;
+    transform: rotateY(180deg);
+  }
+  .flip[data-flipped] .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip[data-flipped] .flip-back {
+    visibility: visible;
+  }
+  .flip[data-flipped] .flip-front {
+    visibility: hidden;
+  }
+  .flip-button {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    place-items: end;
+    padding: 0.9rem;
+    border-radius: 3px;
+  }
+  .flip[data-flipped] .flip-button {
+    inset: auto 0.6rem 0.6rem auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    place-items: center;
+  }
+}
+
+/* The lighthouse stands watch; its beam sweeps at night. */
+.lighthouse {
+  position: absolute;
+  bottom: 2.4rem;
+  left: max(2rem, calc(50% - 34rem));
+  z-index: 1;
+  display: none;
+}
+@media (min-width: 1024px) {
+  .lighthouse {
+    display: block;
+  }
+}
+.beam {
+  position: absolute;
+  left: 50%;
+  top: 0.35rem;
+  display: none;
+  width: 16rem;
+  height: 4rem;
+  transform-origin: 0 50%;
+  transform: translateY(-50%) rotate(-6deg);
+  background: linear-gradient(90deg, hsl(var(--orb) / 0.22), transparent);
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%);
+  pointer-events: none;
+}
+.dark .beam {
+  display: block;
+}
+
+/* Small answers to the pointer and keyboard. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rig figure {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .rig figure:hover {
+    transform: translateY(-6px);
+  }
+  /* A container's doors swing a little back into view. */
+  [data-card]:is(:hover, :focus-within) [data-doors]:not([data-shut]) .door-l {
+    transform: perspective(900px) rotateY(-82deg);
+  }
+  [data-card]:is(:hover, :focus-within) [data-doors]:not([data-shut]) .door-r {
+    transform: perspective(900px) rotateY(82deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .available::before {
+    animation: beacon 2s ease-out infinite;
+  }
+  .beam {
+    animation: sweep 9s ease-in-out infinite alternate;
+  }
+}
+.available::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: hsl(140 70% 30%);
+}
+.dark .available::before {
+  background: hsl(140 70% 55%);
+}
+[data-still] .beam,
+[data-away] .beam,
+[data-still] .available::before,
+[data-away] .available::before {
+  animation-play-state: paused;
+}
+.skip {
+  position: fixed;
+  left: 0.75rem;
+  top: -5rem;
+  z-index: 60;
+}
+.skip:focus {
+  top: 0.75rem;
+}
+@keyframes beacon {
+  0% {
+    box-shadow: 0 0 0 0 rgb(34 160 80 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 0.6rem rgb(34 160 80 / 0);
+  }
+}
+@keyframes sweep {
+  to {
+    transform: translateY(-50%) rotate(8deg);
+  }
+}
+/* Without scripts these controls could not do anything. */
+@media (scripting: none) {
+  .needs-js {
+    display: none !important;
+  }
+}
+
+/* ---------- Back to top: the ring around it fills as the page is read ---------- */
+@property --read {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: hsl(var(--foreground));
+  background: conic-gradient(hsl(var(--accent)) var(--read), hsl(var(--border)) 0);
+  box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.55);
+}
+.to-top::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: hsl(var(--card));
+}
+.to-top svg {
+  position: relative;
+}
+@media (min-width: 768px) {
+  .to-top {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+}
+/* Stays out of the way at the top of the page, where the browser can drive it by scrolling. */
+@supports (animation-timeline: scroll()) {
+  .to-top {
+    animation: to-top-in linear both, to-top-read linear both;
+    animation-timeline: scroll(), scroll();
+    animation-range: 10rem 28rem, normal;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .to-top svg {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .to-top:hover svg {
+    transform: translateY(-3px);
+  }
+}
+@keyframes to-top-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes to-top-read {
+  to {
+    --read: 100%;
+  }
+}
+
+/* ---------- Motion: entrances use translate, rotate and scale; hovers use transform, so they add up.
+   Scroll-driven ones only where the browser can; everything rests in full view without them. ---------- */
+#content {
+  overflow-x: clip; /* never "hidden": that would become the scroller view() measures against */
+}
+.gulls,
+.wake {
+  display: none;
+}
+.tug {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  z-index: 1;
+  left: 1.25rem;
+  width: 4rem;
+}
+/* A signal stripe under each heading. */
+:is(.title, .mark)::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 6px;
+  margin-top: 0.3em;
+  transform-origin: left;
+  background: repeating-linear-gradient(-45deg, hsl(var(--accent)) 0 10px, hsl(var(--foreground)) 10px 20px);
+}
+.text-center .title::after {
+  margin-inline: auto;
+}
+.cargo > li {
+  position: relative;
+}
+.cargo > li:nth-child(3n + 2) {
+  --n: 1;
+}
+.cargo > li:nth-child(3n) {
+  --n: 2;
+}
+:is(#services, #experience, #certifications, #projects) .cargo {
+  --run: 220px;
+}
+#skills .cargo {
+  --lift: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gulls {
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    display: flex;
+    gap: 1.2rem;
+    color: hsl(var(--steel));
+    animation: fly 24s linear infinite;
+  }
+  .gulls svg {
+    width: 1.6rem;
+    animation: flap 0.7s ease-in-out infinite alternate;
+  }
+  .gulls svg:nth-child(2) {
+    margin-top: 1rem;
+    animation-delay: -0.3s;
+  }
+  /* Cargo is lowered onto the ship, box by box. */
+  .ship .box {
+    animation: stow 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(1.2s + var(--i) * 0.14s) backwards;
+  }
+  .hoist-in {
+    transform-origin: 50% 0;
+    animation: hoist 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--n, 0) * 0.09s) backwards;
+  }
+  h1.title {
+    animation: surface 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  h1.title::after {
+    animation: draw 0.9s ease-out 0.3s backwards;
+  }
+
+  .cargo > li > :is(.box, a),
+  .voyage li > .box,
+  :is(.btn, header a) svg,
+  [data-doors] :is(img, video) {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Crane cables drop to whatever is being picked up. */
+  .cargo.grid > li::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: calc(50% - 2.2rem);
+    width: 4.4rem;
+    height: 1.25rem;
+    border: solid hsl(var(--steel));
+    border-width: 0 3px;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.25s ease-out;
+  }
+  .cargo > li:is(:has(:focus-visible), :active)::before {
+    transform: none;
+  }
+  .cargo > li:is(:has(:focus-visible), :active) > :is(.box, a) {
+    transform: translateY(-8px);
+  }
+  .voyage li:is(:has(:focus-visible), :active) > .box {
+    transform: rotate(-8deg) scale(1.1);
+  }
+  :is(.btn, header a):is(:focus-visible, :active) svg {
+    transform: translateY(-3px) rotate(-8deg);
+  }
+  .btn:active {
+    transform: scale(0.95);
+  }
+  @media (hover: hover) {
+    .cargo > li:hover::before {
+      transform: none;
+    }
+    .cargo > li:hover > :is(.box, a) {
+      transform: translateY(-8px);
+    }
+    .voyage li:hover > .box {
+      transform: rotate(-8deg) scale(1.1);
+    }
+    :is(.btn, header a):hover svg {
+      transform: translateY(-3px) rotate(-8deg);
+    }
+    [data-card]:hover [data-doors] :is(img, video) {
+      transform: scale(1.05);
+    }
+  }
+  @media (scripting: enabled) {
+    .flip:not([data-flipped]):has(.flip-button:is(:hover, :focus-visible, :active)) .flip-inner {
+      transform: rotateY(16deg);
+    }
+  }
+
+  /* animation-timeline and -range must follow the shorthand, which resets them. */
+  @supports (animation-timeline: view()) {
+    .cargo > li {
+      transform-origin: 50% 0;
+      animation: hoist ease-out both;
+    }
+    h2:is(.title, .mark) {
+      view-timeline: --mark block;
+      animation: slide ease-out both;
+    }
+    .voyage li > .box {
+      animation: swing ease-out both;
+    }
+    .voyage li > div {
+      animation: berth ease-out both;
+    }
+    #about .prose > *,
+    #contact .wrap > * {
+      animation: surface ease-out both;
+    }
+    .cargo > li,
+    h2:is(.title, .mark),
+    .voyage li > .box,
+    .voyage li > div,
+    #about .prose > *,
+    #contact .wrap > * {
+      --late: calc(var(--n, 0) * 25px);
+      animation-timeline: view();
+      animation-range: entry var(--late) entry calc(var(--late) + var(--run, 100px));
+    }
+    #contact .wrap > * {
+      animation-range: entry 0% entry 100%;
+    }
+    h2:is(.title, .mark)::after {
+      animation: draw ease-out both;
+      animation-timeline: --mark;
+      animation-range: entry 40px entry 200px;
+    }
+    /* The crane takes the portrait away as the hero leaves. */
+    .rig {
+      animation: lift linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .wake {
+      display: block;
+      animation: unroll linear both;
+      animation-timeline: --voyage;
+      animation-range: cover 25% cover 75%;
+    }
+    #contact {
+      view-timeline: --port block;
+    }
+    .tug {
+      animation: cross linear both;
+      animation-timeline: --port;
+      animation-range: entry 0% entry 100%;
+    }
+    #contact .wave {
+      animation: drift linear both;
+      animation-timeline: --port;
+    }
+  }
+}
+:is([data-still], [data-away]) :is(.gulls, .gulls svg) {
+  animation-play-state: paused;
+}
+
+@keyframes hoist {
+  from {
+    translate: 0 var(--lift, 6rem);
+    rotate: var(--tilt, -4deg);
+  }
+  70% {
+    rotate: 1deg;
+  }
+}
+@keyframes surface {
+  from {
+    translate: 0 3rem;
+  }
+}
+@keyframes slide {
+  from {
+    translate: -4rem 0;
+  }
+}
+@keyframes berth {
+  from {
+    translate: 4rem 0;
+  }
+}
+@keyframes swing {
+  from {
+    rotate: -40deg;
+    scale: 0.5;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes unroll {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes lift {
+  to {
+    translate: 0 -35%;
+  }
+}
+@keyframes stow {
+  from {
+    translate: 0 -8rem;
+    opacity: 0;
+  }
+}
+@keyframes flap {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes fly {
+  from {
+    transform: translate(-8rem, 0.3rem);
+  }
+  50% {
+    transform: translate(50vw, -0.3rem);
+  }
+  to {
+    transform: translate(100vw, 0.3rem);
+  }
+}
+@keyframes cross {
+  30% {
+    rotate: -4deg;
+  }
+  70% {
+    rotate: 4deg;
+  }
+  to {
+    translate: calc(100vw - 7.5rem) 0;
+  }
+}
+
+/* ---------- Experience cards and the cloud hero ---------- */
+#experience .cargo {
+  --lift: 3rem;
+  --tilt: -1deg;
+}
+.jobs {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .jobs {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .job {
+    grid-column: span var(--span);
+  }
+}
+.duties > p {
+  max-width: 65ch;
+}
+.duties > ul {
+  columns: 2 20rem;
+  column-gap: 2.5rem;
+}
+.duties > ul > li {
+  margin-top: 0;
+  break-inside: avoid;
+}
+/* Comic printing: dots in a corner, a burst behind each logo. */
+.halftone {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: -1;
+  width: min(14rem, 60%);
+  height: 7rem;
+  opacity: 0.22;
+  background: radial-gradient(circle, hsl(var(--accent)) 32%, transparent 36%) 0 0 / 9px 9px;
+  -webkit-mask: linear-gradient(to bottom left, #000, transparent 65%);
+  mask: linear-gradient(to bottom left, #000, transparent 65%);
+}
+.burst {
+  position: absolute;
+  inset: -0.85rem;
+  z-index: -1;
+  background: hsl(var(--accent));
+  clip-path: polygon(50% 0%, 59% 15%, 75% 7%, 75% 25%, 93% 25%, 85% 41%, 100% 50%, 85% 59%, 93% 75%, 75% 75%, 75% 93%, 59% 85%, 50% 100%, 41% 85%, 25% 93%, 25% 75%, 7% 75%, 15% 59%, 0% 50%, 15% 41%, 7% 25%, 25% 25%, 25% 7%, 41% 15%);
+}
+.flyer {
+  position: absolute;
+  top: 0.75rem;
+  left: 1.25rem;
+  z-index: 1;
+  width: 8rem;
+  height: 4rem;
+}
+.cape {
+  transform-box: fill-box;
+  transform-origin: 100% 40%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .burst {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .job:is(:has(:focus-visible), :active) .burst {
+    transform: rotate(15deg) scale(1.15);
+  }
+  @media (hover: hover) {
+    .job:hover .burst {
+      transform: rotate(15deg) scale(1.15);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .flyer {
+      view-timeline: --flight block;
+      animation: patrol linear both;
+      animation-timeline: --flight;
+      animation-range: cover 10% cover 85%;
+    }
+    .cape {
+      animation: flutter linear both;
+      animation-timeline: --flight;
+    }
+  }
+}
+@keyframes patrol {
+  50% {
+    rotate: -6deg;
+  }
+  to {
+    translate: calc(100vw - 10.5rem) 0;
+  }
+}
+@keyframes flutter {
+  20%,
+  60% {
+    transform: skewY(8deg) scaleX(1.08);
+  }
+  40%,
+  80% {
+    transform: skewY(-6deg) scaleX(0.94);
+  }
+}
+
+/* ---------- Between pages: the content cross-fades, the menu holds still ---------- */
+html[data-filtering] .sections {
+  view-transition-name: sections;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(site-nav) {
+  display: none;
+}
+::view-transition-new(site-nav) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: page-out 0.15s ease-in both;
+}
+::view-transition-new(.page) {
+  animation: page-in 0.2s ease-out 0.1s both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The "+N" list opens smoothly where the browser can size to content. */
+@supports (interpolate-size: allow-keywords) {
+  .more {
+    display: contents;
+    interpolate-size: allow-keywords;
+  }
+  .more::details-content {
+    flex-basis: 100%;
+    min-width: 0;
+    block-size: 0;
+    overflow: clip;
+  }
+  .more[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .more::details-content {
+      transition: block-size 0.35s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.35s allow-discrete;
+    }
+  }
+}
+
+/* Room for the section bar above a jumped-to heading. */
+@media (min-width: 768px) {
+  html:has(.sections) {
+    scroll-padding-top: 7rem;
   }
 }

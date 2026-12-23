@@ -1,20 +1,20 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Nav } from "@/components/site/nav";
 import { Content, getContent, mediaUrl } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
-import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ArrowUp } from "lucide-react";
 import type { Metadata, Viewport } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const fontSans = FontSans({ subsets: ["latin"], variable: "--font-sans" });
+// One variable file; the width axis gives headings their container lettering.
+const fontSans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans" });
 
+// Addresses, titles and previews are per page: see lib/seo.
 export async function generateMetadata(): Promise<Metadata> {
   const { settings, profile } = await getContent();
-  const images = settings.shareImage ? [mediaUrl(settings.shareImage.key)] : undefined;
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: settings.title, template: `%s | ${profile.name}` },
@@ -24,31 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: profile.name,
     publisher: profile.name,
     formatDetection: { email: false, address: false, telephone: false },
-    openGraph: {
-      title: settings.title,
-      description: settings.description,
-      url: SITE_URL,
-      siteName: settings.title,
-      locale: "en_US",
-      type: "website",
-      images,
-    },
-    twitter: {
-      card: images ? "summary_large_image" : "summary",
-      title: settings.title,
-      description: settings.description,
-      images,
-    },
-    robots: { index: true, follow: true },
-    alternates: { canonical: SITE_URL },
   };
 }
 
 export async function generateViewport(): Promise<Viewport> {
-  return { themeColor: (await getContent()).settings.themeColor };
+  return { themeColor: (await getContent()).settings.themeColor, viewportFit: "cover" };
 }
 
-function jsonLd({ profile, socials, skills, education, settings }: Content) {
+function jsonLd({ profile, socials, skills, education, settings, experience, certifications }: Content) {
+  const current = experience.filter((job) => job.dates.endsWith("Present"));
   return {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -58,8 +42,18 @@ function jsonLd({ profile, socials, skills, education, settings }: Content) {
     description: settings.description,
     address: { "@type": "PostalAddress", addressLocality: profile.location },
     email: profile.email || undefined,
-    telephone: profile.tel || undefined,
-    sameAs: [...socials.map((s) => s.url).filter((u) => u.startsWith("https://")), SITE_URL],
+    jobTitle: profile.role || undefined,
+    sameAs: socials.map((s) => s.url).filter((u) => u.startsWith("https://")),
+    mainEntityOfPage: { "@type": "ProfilePage", "@id": SITE_URL, isPartOf: { "@type": "WebSite", url: SITE_URL, name: settings.title } },
+    worksFor: current.length ? current.map((job) => ({ "@type": "Organization", name: job.company, url: job.href || undefined })) : undefined,
+    hasCredential: certifications.length
+      ? certifications.map((item) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: item.title,
+          recognizedBy: { "@type": "Organization", name: item.issuer },
+          url: item.href || undefined,
+        }))
+      : undefined,
     knowsAbout: skills,
     alumniOf: education.map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
   };
@@ -68,26 +62,26 @@ function jsonLd({ profile, socials, skills, education, settings }: Content) {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const content = await getContent();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(content)).replace(/</g, "\\u003c") }}
         />
       </head>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
-          fontSans.variable
-        )}
-      >
+      <body className={`${fontSans.variable} min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] font-sans antialiased md:pb-0 md:pt-16`}>
+        <a href="#content" className="skip btn bg-primary text-primary-foreground">
+          Skip to content
+        </a>
         <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            {children}
-            <SpeedInsights />
-            <Analytics />
-            <Navbar nav={content.nav} socials={content.socials.filter((s) => s.navbar)} />
-          </TooltipProvider>
+          <Nav nav={content.nav} socials={content.socials.filter((s) => s.navbar)} profile={content.profile} />
+          <div id="content">{children}</div>
+          {/* "#top" scrolls to the top on its own: no script needed. */}
+          <a href="#top" className="to-top" aria-label="Back to top" title="Back to top">
+            <ArrowUp className="size-5" aria-hidden />
+          </a>
+          <SpeedInsights />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

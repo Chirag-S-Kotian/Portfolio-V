@@ -1,4 +1,5 @@
 import fs from "fs";
+import { cache } from "react";
 import matter from "gray-matter";
 import path from "path";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -67,6 +68,5 @@ async function getAllPosts(dir: string) {
   );
 }
 
-export async function getBlogPosts() {
-  return getAllPosts(path.join(process.cwd(), "content"));
-}
+// Once per render: a page and its metadata both ask.
+export const getBlogPosts = cache(() => getAllPosts(path.join(process.cwd(), "content")));
