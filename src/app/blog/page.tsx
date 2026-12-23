@@ -19,6 +19,7 @@ export default async function BlogPage() {
       <BlurFade delay={BLUR_FADE_DELAY}>
         <h1 className="font-medium text-2xl mb-8 tracking-tighter">{page?.title}</h1>
       </BlurFade>
+      {posts.length === 0 && <p className="text-muted-foreground">No posts yet.</p>}
       {posts
         .sort((a, b) => {
           if (

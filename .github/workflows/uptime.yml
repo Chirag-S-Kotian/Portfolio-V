@@ -1,0 +1,29 @@
+# Fails, and so emails the author, when the live site, its content or its files stop answering.
+# GitHub pauses scheduled workflows after 60 days without repository activity.
+name: Uptime
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: ${{ vars.PUBLIC_SITE_URL }}
+      CONTENT: ${{ vars.CONTENT_API_URL }}
+      MEDIA: ${{ vars.MEDIA_BASE_URL }}
+    steps:
+      - name: Site, content and one file
+        run: |
+          get() { curl -fsSL --max-time 20 --retry 3 --retry-all-errors "$@"; }
+          get -o /dev/null "$SITE/"
+          get -o /dev/null "$SITE/resume"
+          get "$CONTENT" -o content.json
+          jq -e '.version == 1' content.json >/dev/null
+          key=$(jq -r '.profile.avatar.key // empty' content.json)
+          [ -z "$key" ] || get -o /dev/null "$MEDIA/$key"

@@ -12,7 +12,8 @@ export async function POST(request: Request): Promise<Response> {
   }
   try {
     // Prove the new document is readable before dropping the cached one.
-    await fetchContent({ cache: "no-store" });
+    // Shorter than the admin's wait, so it hears a real answer.
+    await fetchContent({ cache: "no-store", signal: AbortSignal.timeout(3000) });
   } catch (error) {
     console.error("revalidate:", error);
     return new Response("content unavailable", { status: 502 });

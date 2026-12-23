@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "eslint src && tsc --noEmit && next build",
     "start": "next start",
     "lint": "eslint src e2e",
     "snapshot": "curl -fsS \"$CONTENT_API_URL\" -o src/data/content.snapshot.json"

@@ -105,8 +105,8 @@
   },
   "skills": [
     "AWS",
-    "Google Cloud Platform",
     "Microsoft Azure",
+    "Google Cloud Platform",
     "Docker",
     "Kubernetes",
     "Terraform",
@@ -180,6 +180,7 @@
     "Frontend Development",
     "Backend Development"
   ],
+  "skillIcons": {},
   "education": [
     {
       "school": "Poornaprajna Institute of Management,Udupi",

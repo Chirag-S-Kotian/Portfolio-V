@@ -15,6 +15,8 @@ type Metadata = {
 };
 
 function getMDXFiles(dir: string) {
+  // No folder means no posts yet.
+  if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
 }
 

@@ -11,6 +11,10 @@ const nextConfig = {
       { protocol: protocol.replace(":", ""), hostname, port, pathname: `${pathname.replace(/\/$/, "")}/**` },
     ],
   },
+  async redirects() {
+    // Shared links to the old résumé file lead to the current one.
+    return [{ source: "/c.pdf", destination: "/resume", permanent: false }];
+  },
   async headers() {
     return [
       {
