@@ -64,6 +64,10 @@ export function JobCard({ job, icons, span }: { job: Job; icons: Record<string, 
               )}
             </div>
             <div className="min-w-0 space-y-1">
+              {/* The admin ends an ongoing role's dates with "Present". */}
+              {job.dates.endsWith("Present") && (
+                <p className="available flex w-fit items-center gap-2 rounded-sm bg-muted px-2 py-1 text-xs font-bold uppercase">Current</p>
+              )}
               <h3 className="display text-2xl">{job.title}</h3>
               <p className="font-bold">
                 {job.href ? (
