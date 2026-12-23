@@ -1,27 +1,124 @@
-/** Stops along one route, with a boat that travels it as the page scrolls. */
-export function Voyage({ stops }: { stops: { key: string; badge: React.ReactNode; body: React.ReactNode }[] }) {
+"use client";
+
+import { Anchor } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+type Stop = { key: string; picture: React.ReactNode; title: React.ReactNode; detail: string; years: string };
+
+type Route = { d: string; width: number; height: number };
+
+/**
+ * A sea chart: one port for each stop, joined by a winding route. The ship sails it, and paints it
+ * orange behind, as the page scrolls. Without scripts the ports and cards are all there, unjoined.
+ */
+export function Voyage({ stops }: { stops: Stop[] }) {
+  const chart = useRef<HTMLOListElement>(null);
+  const sea = useRef<SVGPathElement>(null);
+  const wake = useRef<SVGPathElement>(null);
+  const ship = useRef<SVGGElement>(null);
+  const [route, setRoute] = useState<Route>();
+
+  // The route goes through wherever the ports ended up, at any width and with any number of them.
+  useEffect(() => {
+    const list = chart.current!;
+    const measure = () => {
+      const box = list.getBoundingClientRect();
+      const ports = Array.from(list.querySelectorAll("[data-port]"), (port) => {
+        const at = port.getBoundingClientRect();
+        return [Math.round(at.x - box.x + at.width / 2), Math.round(at.y - box.y + at.height / 2)];
+      });
+      if (!ports.length) return;
+      let [x, y] = ports[0];
+      let d = `M${x} 0 C${x + 40} ${y / 3} ${x - 40} ${(y * 2) / 3} ${x} ${y}`;
+      for (const [i, [nextX, nextY]] of ports.slice(1).entries()) {
+        const half = (nextY - y) / 2;
+        // Ports in one column still get a winding route between them.
+        const bend = Math.abs(nextX - x) < 40 ? (i % 2 ? -36 : 36) : 0;
+        d += ` C${x + bend} ${y + half} ${nextX + bend} ${nextY - half} ${nextX} ${nextY}`;
+        [x, y] = [nextX, nextY];
+      }
+      setRoute({ d, width: Math.round(box.width), height: Math.round(box.height) });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [stops.length]);
+
+  useEffect(() => {
+    if (!route) return;
+    const path = sea.current!;
+    const length = path.getTotalLength();
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    const sail = () => {
+      frame = 0;
+      // The ship keeps level with a line a little below the middle of the screen.
+      const depth = still ? route.height : window.innerHeight * 0.55 - chart.current!.getBoundingClientRect().top;
+      let low = 0;
+      let high = length;
+      // The route only ever heads down, so halving finds the spot at that depth.
+      for (let i = 0; i < 16; i++) {
+        const middle = (low + high) / 2;
+        if (path.getPointAtLength(middle).y < depth) low = middle;
+        else high = middle;
+      }
+      const here = path.getPointAtLength(low);
+      const ahead = path.getPointAtLength(Math.min(low + 4, length));
+      const behind = path.getPointAtLength(Math.max(low - 4, 0));
+      const lean = (Math.atan2(behind.x - ahead.x, ahead.y - behind.y) * 180) / Math.PI;
+      ship.current!.setAttribute("transform", `translate(${here.x} ${here.y}) rotate(${lean})`);
+      wake.current!.style.strokeDasharray = `${low} ${length}`;
+      for (const port of chart.current!.querySelectorAll<HTMLElement>("[data-port]")) {
+        port.toggleAttribute("data-reached", port.getBoundingClientRect().top - chart.current!.getBoundingClientRect().top < here.y);
+      }
+    };
+    const soon = () => (frame ||= requestAnimationFrame(sail));
+    sail();
+    if (still) return;
+    window.addEventListener("scroll", soon, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", soon);
+      cancelAnimationFrame(frame);
+    };
+  }, [route]);
+
   return (
-    <div className="voyage relative">
-      <div className="absolute bottom-6 left-7 top-6 border-l-[3px] border-dashed border-foreground/35" aria-hidden />
-      {/* The route behind the boat, drawn as the page scrolls. */}
-      <div className="wake absolute bottom-10 left-7 top-14 w-[3px] origin-top bg-accent" aria-hidden />
-      <div className="pointer-events-none absolute bottom-10 left-7 top-14 z-10" aria-hidden>
-        <div className="voyage-ship h-full">
-          <svg className="-ml-[calc(1rem-1.5px)] h-6 w-8" viewBox="0 0 32 24">
-            <path d="M2 12h28l-6 10H8Z" className="fill-foreground" />
-            <path d="M9 3h7v9H9Z" className="fill-accent" />
-            <path d="M17 6h7v6h-7Z" className="fill-muted-foreground" />
+    <div className="chart relative rounded-2xl border-2 bg-card p-4 text-card-foreground sm:p-8">
+      <div className="relative">
+        {route && (
+          <div className="pointer-events-none absolute inset-0" aria-hidden>
+            <svg width={route.width} height={route.height} className="overflow-visible">
+              <path ref={sea} d={route.d} fill="none" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" className="stroke-foreground/40" />
+              <path ref={wake} d={route.d} fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-accent" />
+            </svg>
+          </div>
+        )}
+        {route && (
+          // Its own layer, so the ship passes over the ports.
+          <svg width={route.width} height={route.height} className="pointer-events-none absolute left-0 top-0 z-[2] overflow-visible" aria-hidden>
+            {/* Seen from above, bow pointing down the route. */}
+            <g ref={ship}>
+              <path d="M-11 -16H11V6L0 20L-11 6Z" className="fill-foreground" />
+              <path d="M-6 -12H6V-3H-6Z" className="fill-accent" />
+              <path d="M-6 0H6V7H-6Z" className="fill-card" />
+            </g>
           </svg>
-        </div>
-      </div>
-      <ol className="space-y-8">
-        {stops.map((stop, i) => (
-          <li key={stop.key} className="relative flex items-start gap-5">
-            <span className={`box paint-1 relative grid size-14 shrink-0 place-items-center p-1`}>{stop.badge}</span>
-            <div className="min-w-0 flex-1 border-b-2 pb-6">{stop.body}</div>
+        )}
+        <ol ref={chart}>
+        {stops.map((stop) => (
+          <li key={stop.key} className="stop">
+            <span data-port className="port">
+              {stop.picture ?? <Anchor className="size-8" aria-hidden />}
+            </span>
+            <div className="berth rounded-lg border-2 bg-background p-4 sm:p-5">
+              <h3 className="text-lg font-bold sm:text-xl">{stop.title}</h3>
+              <p className="text-muted-foreground">{stop.detail}</p>
+            </div>
+            <p className="when display tabular-nums">{stop.years}</p>
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
     </div>
   );
 }

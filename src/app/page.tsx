@@ -77,14 +77,10 @@ function Education({ section, education }: { section: Section; education: Conten
       <Voyage
         stops={education.map((item, i) => ({
           key: `${i}-${item.school}`,
-          badge: item.logo && <Image src={mediaUrl(item.logo.key)} alt="" width={48} height={48} className="size-10 rounded-sm bg-white object-contain" />,
-          body: (
-            <div className="grid gap-1 sm:grid-cols-[1fr_auto] sm:gap-x-6">
-              <h3 className="text-lg font-bold sm:text-xl">{linked(item.school, item.href)}</h3>
-              <p className="font-bold tabular-nums sm:text-right">{[item.start, item.end].filter(Boolean).join(" - ")}</p>
-              <p className="text-muted-foreground">{item.degree}</p>
-            </div>
-          ),
+          picture: item.logo && <Image src={mediaUrl(item.logo.key)} alt="" width={112} height={112} className="size-full rounded-full object-cover" />,
+          title: linked(item.school, item.href),
+          detail: item.degree,
+          years: [item.start, item.end].filter(Boolean).join(" - "),
         }))}
       />
     </section>
