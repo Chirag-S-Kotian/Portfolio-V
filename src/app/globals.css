@@ -1180,3 +1180,55 @@ html[data-filtering] .sections {
     scroll-padding-top: 7rem;
   }
 }
+
+/* ---------- Certificates: a rubber stamp and a tear-off stub ---------- */
+.stamp {
+  color: hsl(var(--accent));
+  rotate: -12deg;
+}
+.tear {
+  position: relative;
+  border-top: 2px dashed hsl(var(--border));
+}
+/* Half circles bitten out of both ends of the perforation, showing the container behind. */
+.tear::before,
+.tear::after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: hsl(var(--paint));
+}
+.tear::before {
+  left: -0.55rem;
+}
+.tear::after {
+  right: -0.55rem;
+}
+.barcode {
+  height: 1.75rem;
+  width: 6rem;
+  opacity: 0.5;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px, currentColor 5px 6px, transparent 6px 9px, currentColor 9px 13px, transparent 13px 15px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cargo > li:hover .stamp {
+    animation: restamp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @supports (animation-timeline: view()) {
+    .stamp {
+      animation: restamp ease-in both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 130%;
+    }
+  }
+}
+@keyframes restamp {
+  from {
+    scale: 2;
+    rotate: 14deg;
+    opacity: 0;
+  }
+}

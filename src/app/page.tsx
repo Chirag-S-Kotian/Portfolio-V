@@ -1,5 +1,6 @@
 import { Icon } from "@/components/icon";
 import { ProjectCard } from "@/components/project-card";
+import { CertCard } from "@/components/site/cert-card";
 import { CopyEmail } from "@/components/site/copy-email";
 import { Heading } from "@/components/site/heading";
 import { Hero } from "@/components/site/hero";
@@ -12,7 +13,6 @@ import { ProjectList } from "@/components/site/project-list";
 import { SkillYard } from "@/components/site/skill-yard";
 import { Content, getContent, mediaUrl } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
-import { BadgeCheck } from "lucide-react";
 import Image from "next/image";
 import { Fragment } from "react";
 import Markdown from "react-markdown";
@@ -124,28 +124,14 @@ function Experience({ section, content }: { section: Section; content: Content }
 
 function Certifications({ section, certifications }: { section: Section; certifications: Content["certifications"] }) {
   if (!certifications.length) return null;
+  const issuers = Array.from(new Set(certifications.map((item) => item.issuer)));
   return (
     <section id="certifications" className="wrap space-y-10 py-20 lg:py-24">
       <Intro section={section} />
       <ul className="cargo grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((item, i) => (
-          <li key={`${i}-${item.title}`}>
-            <div className="box paint-1 h-full p-1.5">
-              <div className="flex h-full flex-col gap-2 rounded-sm border-2 border-dashed bg-card p-4 text-card-foreground">
-                <h3 className="display text-xl">{item.title}</h3>
-                <p className="font-semibold">{item.issuer}</p>
-                <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-                  <span className="font-bold tabular-nums text-muted-foreground">{item.issued}</span>
-                  {item.href && (
-                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="btn bg-primary text-primary-foreground" aria-label={`Verify ${item.title}`}>
-                      <BadgeCheck className="size-4" />
-                      Verify
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </li>
+          // One issuer, one paint.
+          <CertCard key={`${i}-${item.title}`} item={item} index={i} paint={[1, 0, 2][issuers.indexOf(item.issuer) % 3]} />
         ))}
       </ul>
     </section>

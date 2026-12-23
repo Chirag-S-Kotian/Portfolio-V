@@ -74,7 +74,7 @@ export const schema = z.object({
       })
     )
     .default([]),
-  certifications: z.array(z.object({ title: z.string(), issuer: z.string(), issued: z.string(), href: url })).default([]),
+  certifications: z.array(z.object({ title: z.string(), issuer: z.string(), issued: z.string(), href: url, image: media.default(null) })).default([]),
   socials: z.array(z.object({ name: z.string(), url, icon: z.string(), navbar: z.boolean() })),
   sections: z.array(
     z.object({ key: z.string(), heading: z.string(), intro: z.string(), body: z.string(), visible: z.boolean() })
