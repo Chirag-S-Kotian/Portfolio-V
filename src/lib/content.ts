@@ -84,14 +84,17 @@ export async function fetchContent(options: RequestInit): Promise<Content> {
 }
 
 /**
- * At runtime a failure throws, so Next keeps serving the last good page. Only a build falls back
- * to the committed snapshot: caching it at runtime would replace newer content with older.
+ * At runtime a failure throws, so Next keeps serving the last good page. Only a build falls back,
+ * and only when the API cannot be reached: content the site cannot read fails the build, or an old
+ * snapshot would ship in its place with every check green.
+ * Caching the snapshot at runtime would replace newer content with older.
  */
 export async function getContent(): Promise<Content> {
   try {
     return await fetchContent({ next: { tags: ["content"], revalidate: 300 } });
   } catch (error) {
-    if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
+    const unreadable = error instanceof z.ZodError || error instanceof SyntaxError;
+    if (unreadable || process.env.NEXT_PHASE !== "phase-production-build") throw error;
     console.warn(`Building from the committed snapshot: ${error}`);
     return schema.parse(snapshot);
   }
