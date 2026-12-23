@@ -140,10 +140,13 @@ function Certifications({ section, certifications }: { section: Section; certifi
 
 function Skills({ section, content }: { section: Section; content: Content }) {
   if (!content.skills.length) return null;
-  const technologies = new Set(content.projects.flatMap((p) => p.technologies.map((t) => t.toLowerCase())));
+  const projects = content.projects.map((p) => new Set(p.technologies.map((t) => t.toLowerCase())));
   // Filtering needs the project list to be on the page.
   const listed = content.sections.some((s) => s.key === "projects" && s.visible);
-  const used = listed ? content.skills.filter((s) => technologies.has(s.toLowerCase())) : [];
+  const used = (listed ? content.skills : [])
+    .map((name) => ({ name, count: projects.filter((technologies) => technologies.has(name.toLowerCase())).length }))
+    .filter((skill) => skill.count > 0)
+    .sort((a, b) => b.count - a.count);
   return (
     <section id="skills" className="wrap space-y-6 py-20 lg:py-24">
       <Heading heading={section.heading} intro={section.intro} />

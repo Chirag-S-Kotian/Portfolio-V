@@ -1232,3 +1232,103 @@ html[data-filtering] .sections {
     opacity: 0;
   }
 }
+
+/* ---------- Skills: a radar. Narrow screens get its contacts as a cluster. ---------- */
+.radar {
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+}
+.radar-screen {
+  display: none;
+}
+.radar-chip:not([aria-pressed="true"]) {
+  border-color: hsl(var(--sea-ink) / 0.35);
+  background: hsl(var(--sea));
+}
+.radar-chip:hover {
+  border-color: hsl(var(--sea-ink));
+}
+.radar-core:not([aria-pressed="true"]) {
+  border-color: hsl(22 92% 64%);
+  box-shadow: 0 0 2rem hsl(22 92% 64% / 0.45);
+}
+.radar-toggle {
+  display: none;
+}
+@container (min-width: 66rem) {
+  .radar-field {
+    display: block;
+    position: relative;
+    height: 40rem;
+    padding: 0;
+  }
+  .radar-item {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+  }
+  .radar-screen {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .radar-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    border: 2px dashed hsl(var(--sea-ink) / 0.22);
+    border-radius: 50%;
+  }
+  .radar-sweep {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 300deg, hsl(22 92% 64% / 0.28) 359deg, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @container (min-width: 66rem) {
+    /* Dashes crawl round the rings, every other one the opposite way. */
+    .radar-ring {
+      animation: spin 80s linear infinite;
+    }
+    .radar-ring:nth-child(even) {
+      animation-direction: reverse;
+    }
+    .radar-sweep {
+      animation: spin 8s linear infinite;
+    }
+    .radar-chip {
+      animation: ping 8s linear calc(var(--at, 0) * 8s - 8s) infinite;
+    }
+    [data-stopped] :is(.radar-ring, .radar-sweep, .radar-chip) {
+      animation-play-state: paused;
+    }
+    @media (scripting: enabled) {
+      .radar-toggle {
+        display: flex;
+      }
+    }
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 1.25rem hsl(22 92% 64% / 0.8);
+  }
+  15% {
+    box-shadow: 0 0 0 hsl(22 92% 64% / 0);
+  }
+}
