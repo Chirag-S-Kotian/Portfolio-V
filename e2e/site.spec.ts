@@ -74,3 +74,15 @@ test("no two elements share a view transition name", async ({ page }) => {
   );
   expect(names.length).toBe(new Set(names).size);
 });
+
+test("leaving a scrolled home page throws nothing", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/", { waitUntil: "networkidle" });
+  // Down at the education route, then away without a full load: its listeners must cope.
+  await page.locator("#education").scrollIntoViewIfNeeded();
+  await page.locator('header a[href="/resume"]').click();
+  await page.waitForURL("**/resume");
+  await page.waitForTimeout(1500);
+  expect(errors).toEqual([]);
+});

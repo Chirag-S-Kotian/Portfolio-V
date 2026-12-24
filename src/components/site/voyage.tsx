@@ -44,6 +44,10 @@ export function Voyage({ stops }: { stops: Stop[] }) {
 
   useEffect(() => {
     if (!route) return;
+    // Held from the start: on leaving the page the refs empty before this listener is taken off.
+    const list = chart.current!;
+    const boat = ship.current!;
+    const painted = wake.current!;
     const path = sea.current!;
     const length = path.getTotalLength();
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,7 +55,7 @@ export function Voyage({ stops }: { stops: Stop[] }) {
     const sail = () => {
       frame = 0;
       // The ship keeps level with a line a little below the middle of the screen.
-      const depth = still ? route.height : window.innerHeight * 0.55 - chart.current!.getBoundingClientRect().top;
+      const depth = still ? route.height : window.innerHeight * 0.55 - list.getBoundingClientRect().top;
       let low = 0;
       let high = length;
       // The route only ever heads down, so halving finds the spot at that depth.
@@ -64,10 +68,10 @@ export function Voyage({ stops }: { stops: Stop[] }) {
       const ahead = path.getPointAtLength(Math.min(low + 4, length));
       const behind = path.getPointAtLength(Math.max(low - 4, 0));
       const lean = (Math.atan2(behind.x - ahead.x, ahead.y - behind.y) * 180) / Math.PI;
-      ship.current!.setAttribute("transform", `translate(${here.x} ${here.y}) rotate(${lean})`);
-      wake.current!.style.strokeDasharray = `${low} ${length}`;
+      boat.setAttribute("transform", `translate(${here.x} ${here.y}) rotate(${lean})`);
+      painted.style.strokeDasharray = `${low} ${length}`;
       // Port places were measured with the route: nothing is read from the page after writing to it.
-      chart.current!.querySelectorAll("[data-port]").forEach((port, i) => port.toggleAttribute("data-reached", route.tops[i] < here.y));
+      list.querySelectorAll("[data-port]").forEach((port, i) => port.toggleAttribute("data-reached", route.tops[i] < here.y));
     };
     const soon = () => (frame ||= requestAnimationFrame(sail));
     sail();
