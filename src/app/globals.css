@@ -480,7 +480,8 @@ html[data-theming]::view-transition-new(root) {
     clip-path: circle(150vmax at var(--x) var(--y));
   }
 }
-html:not([data-theming]) header {
+/* By its own class: any other header on the page would take the same name, which cancels transitions. */
+html:not([data-theming]) .site-nav {
   view-transition-name: site-nav;
 }
 html:not([data-theming]) .to-top {

@@ -7,7 +7,7 @@ import Link from "next/link";
 /** Labelled links: along the top on wide screens, along the bottom on phones. */
 export function Nav({ nav, socials, profile }: Pick<Content, "nav" | "socials" | "profile">) {
   return (
-    <header className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] md:pb-0 md:bottom-auto md:top-0 md:border-b md:border-t-0">
+    <header className="site-nav fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] md:pb-0 md:bottom-auto md:top-0 md:border-b md:border-t-0">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-2 sm:px-8">
         <Link href="/" aria-label={profile.name} className="mr-auto hidden shrink-0 items-center gap-3 md:flex">
           <span className="box paint-1 grid h-9 min-w-12 place-items-center px-2 text-sm font-bold">{profile.initials}</span>

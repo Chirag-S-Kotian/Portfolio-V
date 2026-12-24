@@ -65,3 +65,12 @@ test("time at a company counts both end months, overlaps once, and gives up on o
   expect(time("Summer 2025")).toBe("");
   expect(time("Jun 2025 - Jan 2025")).toBe("");
 });
+
+test("no two elements share a view transition name", async ({ page }) => {
+  // A repeated name makes the browser drop every page and theme transition.
+  await page.goto("/");
+  const names = await page.evaluate(() =>
+    Array.from(document.querySelectorAll("*"), (el) => getComputedStyle(el).viewTransitionName).filter((name) => name && name !== "none")
+  );
+  expect(names.length).toBe(new Set(names).size);
+});

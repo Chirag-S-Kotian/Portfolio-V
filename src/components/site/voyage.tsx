@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Stop = { key: string; picture: React.ReactNode; title: React.ReactNode; detail: string; years: string };
 
-type Route = { d: string; width: number; height: number };
+type Route = { d: string; width: number; height: number; tops: number[] };
 
 /**
  * A sea chart: one port for each stop, joined by a winding route. The ship sails it, and paints it
@@ -23,10 +23,8 @@ export function Voyage({ stops }: { stops: Stop[] }) {
     const list = chart.current!;
     const measure = () => {
       const box = list.getBoundingClientRect();
-      const ports = Array.from(list.querySelectorAll("[data-port]"), (port) => {
-        const at = port.getBoundingClientRect();
-        return [Math.round(at.x - box.x + at.width / 2), Math.round(at.y - box.y + at.height / 2)];
-      });
+      const marks = Array.from(list.querySelectorAll("[data-port]"), (port) => port.getBoundingClientRect());
+      const ports = marks.map((at) => [Math.round(at.x - box.x + at.width / 2), Math.round(at.y - box.y + at.height / 2)]);
       if (!ports.length) return;
       let [x, y] = ports[0];
       let d = `M${x} 0 C${x + 40} ${y / 3} ${x - 40} ${(y * 2) / 3} ${x} ${y}`;
@@ -37,7 +35,7 @@ export function Voyage({ stops }: { stops: Stop[] }) {
         d += ` C${x + bend} ${y + half} ${nextX + bend} ${nextY - half} ${nextX} ${nextY}`;
         [x, y] = [nextX, nextY];
       }
-      setRoute({ d, width: Math.round(box.width), height: Math.round(box.height) });
+      setRoute({ d, width: Math.round(box.width), height: Math.round(box.height), tops: marks.map((at) => at.y - box.y) });
     };
     const observer = new ResizeObserver(measure);
     observer.observe(list);
@@ -68,9 +66,8 @@ export function Voyage({ stops }: { stops: Stop[] }) {
       const lean = (Math.atan2(behind.x - ahead.x, ahead.y - behind.y) * 180) / Math.PI;
       ship.current!.setAttribute("transform", `translate(${here.x} ${here.y}) rotate(${lean})`);
       wake.current!.style.strokeDasharray = `${low} ${length}`;
-      for (const port of chart.current!.querySelectorAll<HTMLElement>("[data-port]")) {
-        port.toggleAttribute("data-reached", port.getBoundingClientRect().top - chart.current!.getBoundingClientRect().top < here.y);
-      }
+      // Port places were measured with the route: nothing is read from the page after writing to it.
+      chart.current!.querySelectorAll("[data-port]").forEach((port, i) => port.toggleAttribute("data-reached", route.tops[i] < here.y));
     };
     const soon = () => (frame ||= requestAnimationFrame(sail));
     sail();

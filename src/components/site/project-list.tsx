@@ -29,9 +29,10 @@ export function ProjectList({ items, chips }: { items: ProjectItem[]; chips: str
       },
       { rootMargin: "0px 0px -80px 0px" }
     );
-    for (const doors of ref.current!.querySelectorAll("[data-doors]")) {
-      // Only what is still below the screen shuts, so nothing closes in front of the visitor.
-      if (doors.getBoundingClientRect().top < innerHeight) continue;
+    // Only what is still below the screen shuts, so nothing closes in front of the visitor.
+    // All are measured before any is changed, so the browser lays the page out once, not per card.
+    const below = Array.from(ref.current!.querySelectorAll("[data-doors]")).filter((doors) => doors.getBoundingClientRect().top >= innerHeight);
+    for (const doors of below) {
       doors.setAttribute("data-shut", "");
       observer.observe(doors);
     }
