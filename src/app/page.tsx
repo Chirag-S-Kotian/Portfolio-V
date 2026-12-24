@@ -5,6 +5,7 @@ import { CopyEmail } from "@/components/site/copy-email";
 import { Heading } from "@/components/site/heading";
 import { Hero } from "@/components/site/hero";
 import { JobCard, spans } from "@/components/site/job-card";
+import { Manifest } from "@/components/site/manifest";
 import { Mascot } from "@/components/site/mascot";
 import { SectionBar } from "@/components/site/section-bar";
 import { ServiceCard } from "@/components/site/service-card";
@@ -36,19 +37,6 @@ function shared(projects: Content["projects"]) {
     .sort((a, b) => b.count - a.count)
     .slice(0, CHIPS)
     .map((entry) => entry.name);
-}
-
-function About({ section, content }: { section: Section; content: Content }) {
-  return (
-    <section id="about" className="wrap grid gap-8 py-20 lg:grid-cols-[1fr_1.6fr] lg:py-28">
-      <div className="lg:sticky lg:top-32 lg:self-start">
-        <Heading heading={section.heading} intro={section.intro} />
-      </div>
-      <Markdown className="prose max-w-[68ch] text-pretty text-lg leading-relaxed text-foreground prose-a:font-bold">
-        {section.body || content.profile.summary}
-      </Markdown>
-    </section>
-  );
 }
 
 function Intro({ section }: { section: Section }) {
@@ -211,7 +199,7 @@ function render(section: Section, content: Content) {
     case "hero":
       return <Hero section={section} content={content} />;
     case "about":
-      return <About section={section} content={content} />;
+      return <Manifest section={section} content={content} />;
     case "services":
       return <Services section={section} services={content.services} />;
     case "experience":

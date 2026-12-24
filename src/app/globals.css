@@ -2,57 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The harbour in steel, fog and one signal orange. Every colour on the site comes from here. */
+/* Ivory, ink and deep gold by day; charcoal and champagne by night. Every colour comes from here. */
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 216 40% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 216 40% 10%;
-    --muted: 210 18% 93%;
-    --muted-foreground: 215 14% 36%;
-    --border: 212 16% 84%;
-    --input: 214 10% 50%;
-    --primary: 216 40% 10%;
-    --primary-foreground: 0 0% 100%;
-    --accent: 16 86% 40%;
+    --background: 43 41% 97%;
+    --foreground: 224 19% 11%;
+    --card: 40 100% 99%;
+    --card-foreground: 224 19% 11%;
+    --muted: 43 33% 92%;
+    --muted-foreground: 222 9% 37%;
+    --border: 43 27% 84%;
+    --input: 43 9% 45%;
+    --primary: 224 19% 11%;
+    --primary-foreground: 43 41% 97%;
+    --accent: 39 80% 31%;
     --accent-foreground: 0 0% 100%;
-    --link: 212 76% 34%;
-    --ring: 212 84% 42%;
+    --link: 219 54% 31%;
+    --ring: 39 80% 31%;
 
-    --sky: 208 38% 88%;
-    --sky-low: 204 30% 96%;
-    --sea: 206 60% 16%;
-    --sea-far: 204 36% 38%;
-    --sea-ink: 200 24% 96%;
-    --hull: 216 40% 14%;
-    --steel: 215 16% 30%;
-    --orb: 40 40% 90%;
+    --sky: 40 38% 91%;
+    --sky-low: 42 45% 96%;
+    --sea: 225 44% 14%;
+    --sea-far: 224 30% 34%;
+    --sea-ink: 43 30% 94%;
+    --hull: 225 44% 12%;
+    --steel: 222 12% 30%;
+    --orb: 42 70% 88%;
   }
 
   .dark {
-    --background: 218 34% 6%;
-    --foreground: 210 20% 94%;
-    --card: 217 26% 10%;
-    --card-foreground: 210 20% 94%;
-    --muted: 216 20% 15%;
-    --muted-foreground: 213 13% 68%;
-    --border: 216 18% 20%;
-    --input: 214 12% 52%;
-    --primary: 210 20% 94%;
-    --primary-foreground: 216 48% 10%;
-    --accent: 22 92% 64%;
-    --accent-foreground: 216 48% 10%;
-    --link: 206 84% 74%;
-    --ring: 22 92% 64%;
+    --background: 240 5% 5%;
+    --foreground: 40 23% 94%;
+    --card: 240 5% 9%;
+    --card-foreground: 40 23% 94%;
+    --muted: 240 4% 13%;
+    --muted-foreground: 40 6% 66%;
+    --border: 240 4% 19%;
+    --input: 240 3% 48%;
+    --primary: 40 23% 94%;
+    --primary-foreground: 240 5% 6%;
+    --accent: 37 55% 72%;
+    --accent-foreground: 240 5% 6%;
+    --link: 37 60% 80%;
+    --ring: 37 55% 72%;
 
-    --sky: 220 48% 7%;
-    --sky-low: 214 42% 15%;
-    --sea: 210 50% 13%;
-    --sea-far: 208 36% 26%;
-    --sea-ink: 205 20% 92%;
-    --hull: 216 45% 5%;
-    --steel: 213 14% 46%;
+    --sky: 240 6% 4%;
+    --sky-low: 240 5% 10%;
+    --sea: 240 5% 9%;
+    --sea-far: 240 4% 18%;
+    --sea-ink: 40 20% 92%;
+    --hull: 240 6% 3%;
+    --steel: 240 3% 40%;
+    --orb: 40 60% 90%;
   }
 
   * {
@@ -111,27 +112,27 @@
 .on-sea {
   --foreground: var(--sea-ink);
   --background: var(--sea);
-  --ring: 22 92% 64%;
+  --ring: 38 72% 65%;
 }
 
-/* Outside the layers so Tailwind keeps them. Orange signals, navy builds, fog is cargo. */
+/* Outside the layers so Tailwind keeps them. Gold signals, navy builds, parchment is cargo. */
 .paint-0 {
   --paint: var(--accent);
   --on: var(--accent-foreground);
 }
 .paint-1 {
-  --paint: 214 52% 24%;
+  --paint: 225 40% 18%;
   --on: 0 0% 100%;
 }
 .paint-2 {
-  --paint: 210 14% 86%;
-  --on: 216 48% 10%;
+  --paint: 43 27% 82%;
+  --on: 224 30% 11%;
 }
 .dark .paint-1 {
-  --paint: 214 36% 27%;
+  --paint: 240 4% 18%;
 }
 .dark .paint-2 {
-  --paint: 212 12% 72%;
+  --paint: 40 14% 74%;
 }
 /* White diagrams glare at night. */
 .dark [data-doors] :is(img, video) {
@@ -1190,8 +1191,8 @@ html[data-filtering] .sections {
   border-color: hsl(var(--sea-ink));
 }
 .radar-core:not([aria-pressed="true"]) {
-  border-color: hsl(22 92% 64%);
-  box-shadow: 0 0 2rem hsl(22 92% 64% / 0.45);
+  border-color: hsl(38 72% 65%);
+  box-shadow: 0 0 2rem hsl(38 72% 65% / 0.45);
 }
 .radar-toggle {
   display: none;
@@ -1231,7 +1232,7 @@ html[data-filtering] .sections {
     aspect-ratio: 1;
     translate: -50% -50%;
     border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent 0 300deg, hsl(22 92% 64% / 0.28) 359deg, transparent);
+    background: conic-gradient(from 0deg, transparent 0 300deg, hsl(38 72% 65% / 0.28) 359deg, transparent);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1266,10 +1267,10 @@ html[data-filtering] .sections {
 }
 @keyframes ping {
   0% {
-    box-shadow: 0 0 1.25rem hsl(22 92% 64% / 0.8);
+    box-shadow: 0 0 1.25rem hsl(38 72% 65% / 0.8);
   }
   15% {
-    box-shadow: 0 0 0 hsl(22 92% 64% / 0);
+    box-shadow: 0 0 0 hsl(38 72% 65% / 0);
   }
 }
 
@@ -1360,5 +1361,59 @@ html[data-filtering] .sections {
   }
   .stop:nth-of-type(odd) .berth {
     text-align: right;
+  }
+}
+
+/* ---------- About: a shipping manifest ---------- */
+.manifest {
+  overflow: hidden;
+  /* A second frame inside the first, as on a printed form. */
+  box-shadow:
+    0 0 0 4px hsl(var(--card)),
+    0 0 0 6px hsl(var(--foreground));
+}
+/* Ruled paper: the lines are drawn on the text itself, so the words always sit on them. */
+.cargo-text {
+  background: repeating-linear-gradient(transparent 0 2.45rem, hsl(var(--border) / 0.7) 2.45rem 2.5rem);
+}
+.cargo-text > * {
+  margin-block: 0 2.5rem;
+  line-height: inherit;
+}
+.cargo-text > :last-child {
+  margin-bottom: 0;
+}
+.cargo-text p::first-letter {
+  float: left;
+  margin-right: 0.5rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 3.25rem;
+  color: hsl(var(--accent));
+}
+@property --tally {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.tally {
+  --tally: var(--to);
+  counter-reset: tally var(--tally);
+}
+.tally::after {
+  content: counter(tally);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tally {
+      animation: tally linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes tally {
+  from {
+    --tally: 0;
   }
 }

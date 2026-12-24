@@ -1,3 +1,4 @@
+import { Stamp } from "@/components/site/stamp";
 import { Content, mediaUrl } from "@/lib/content";
 import { BadgeCheck } from "lucide-react";
 import Image from "next/image";
@@ -30,24 +31,7 @@ export function CertCard({ item, index, paint }: { item: Content["certifications
               <h3 className="display text-xl">{item.title}</h3>
               <p className="font-semibold">{item.issuer}</p>
             </div>
-            <svg viewBox="0 0 100 100" className="stamp size-24 shrink-0" aria-hidden>
-              <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="3" />
-              <circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 3" />
-              <path id={ring} d="M50 12a38 38 0 1 1-.1 0" fill="none" />
-              <text fill="currentColor" fontSize="9" fontWeight="700">
-                <textPath href={`#${ring}`} textLength="232" lengthAdjust="spacing">
-                  {`${item.issuer} ★ `.toUpperCase()}
-                </textPath>
-              </text>
-              <text x="50" y={item.issued ? 50 : 55} textAnchor="middle" fill="currentColor" fontSize="14" fontWeight="800">
-                {monogram(item.issuer)}
-              </text>
-              {item.issued && (
-                <text x="50" y="64" textAnchor="middle" fill="currentColor" fontSize="11" fontWeight="700">
-                  {item.issued}
-                </text>
-              )}
-            </svg>
+            <Stamp id={ring} ring={item.issuer} mark={monogram(item.issuer)} note={item.issued} className="size-24" />
           </div>
           <div className="tear flex min-h-16 items-center justify-between gap-3 px-5 py-3">
             <span className="barcode" aria-hidden />
