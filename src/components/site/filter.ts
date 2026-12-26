@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
-// The technology the visitor picked, shared by the skill yard and the project list.
+// The technology the visitor picked, shared by the skill fleet and the project list.
 let selected: string | null = null;
 const listeners = new Set<() => void>();
 

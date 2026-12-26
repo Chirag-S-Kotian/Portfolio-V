@@ -11,7 +11,7 @@ import { SectionBar } from "@/components/site/section-bar";
 import { ServiceCard } from "@/components/site/service-card";
 import { Voyage } from "@/components/site/voyage";
 import { ProjectList } from "@/components/site/project-list";
-import { SkillYard } from "@/components/site/skill-yard";
+import { Barge, SkillFleet } from "@/components/site/skill-fleet";
 import { Content, getContent, mediaUrl } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
@@ -124,18 +124,28 @@ function Certifications({ section, certifications }: { section: Section; certifi
 
 function Skills({ section, content }: { section: Section; content: Content }) {
   if (!content.skills.length) return null;
-  const projects = content.projects.map((p) => new Set(p.technologies.map((t) => t.toLowerCase())));
-  // Filtering needs the project list to be on the page.
+  // The docket points at the project list, so without one on the page every skill is stowed.
   const listed = content.sections.some((s) => s.key === "projects" && s.visible);
-  const used = (listed ? content.skills : [])
-    .map((name) => ({ name, count: projects.filter((technologies) => technologies.has(name.toLowerCase())).length }))
-    .filter((skill) => skill.count > 0)
-    .sort((a, b) => b.count - a.count);
+  const projects = listed ? content.projects : [];
+  const technologies = projects.map((p) => new Set(p.technologies.map((t) => t.toLowerCase())));
+  // Groups sail in the order their first skill has in the admin; without groups there is one barge.
+  const fleet = new Map<string, Barge>();
+  for (const name of content.skills) {
+    // Own keys only: a skill may be called "constructor".
+    const group = Object.hasOwn(content.skillGroups, name) ? content.skillGroups[name].trim() : "";
+    // "Cloud" and "cloud" are one barge.
+    const barge = fleet.get(group.toLowerCase()) ?? { name: group, deck: [], hull: [] };
+    fleet.set(group.toLowerCase(), barge);
+    const used = technologies.flatMap((set, i) => (set.has(name.toLowerCase()) ? [i] : []));
+    if (used.length) barge.deck.push({ name, projects: used });
+    else barge.hull.push(name);
+  }
+  for (const barge of Array.from(fleet.values())) barge.deck.sort((a, b) => b.projects.length - a.projects.length);
   return (
     <section id="skills" className="wrap space-y-6 py-20 lg:py-24">
       <Heading heading={section.heading} intro={section.intro} />
       {section.body && <Markdown className="prose max-w-[65ch]">{section.body}</Markdown>}
-      <SkillYard skills={content.skills} icons={content.skillIcons} used={used} />
+      <SkillFleet fleet={Array.from(fleet.values())} icons={content.skillIcons} projects={projects.map(({ title, dates, href }) => ({ title, dates, href }))} />
     </section>
   );
 }

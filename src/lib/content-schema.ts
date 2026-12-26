@@ -43,6 +43,8 @@ export const schema = z.object({
   // Skill name to a linked picture; only skills that have one.
   // Only the scheme is checked: an odd link shows no picture, it must not reject all the content.
   skillIcons: z.record(z.string(), z.string().startsWith("https://")).default({}),
+  // Skill name to the group it is listed under. An older admin sends none.
+  skillGroups: z.record(z.string(), z.string()).default({}),
   education: z.array(
     z.object({ school: z.string(), degree: z.string(), href: url, logo: media, start: z.string(), end: z.string() })
   ),
