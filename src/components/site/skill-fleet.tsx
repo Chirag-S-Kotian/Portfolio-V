@@ -2,11 +2,12 @@
 
 import { SkillIcon } from "@/components/skill-icon";
 import { setFilter } from "@/components/site/filter";
+import type { Content } from "@/lib/content";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 export type Barge = { name: string; deck: { name: string; projects: number[] }[]; hull: string[] };
-export type Voyage = { title: string; dates: string; href: string };
+type Listed = Pick<Content["projects"][number], "title" | "dates" | "href">;
 
 // Barges take these in turn, so neighbouring groups read apart.
 const PAINTS = ["paint-1", "paint-2", "paint-3", "paint-4"];
@@ -23,7 +24,7 @@ const uses = (count: number) => (count === 1 ? "1 project" : `${count} projects`
  * One barge for each group of skills. Those used in projects are containers on its deck, longer the
  * more projects use them; the rest are stowed in its hull. A container opens its docket: the projects.
  */
-export function SkillFleet({ fleet, projects, icons }: { fleet: Barge[]; projects: Voyage[]; icons: Record<string, string> }) {
+export function SkillFleet({ fleet, projects, icons }: { fleet: Barge[]; projects: Listed[]; icons: Record<string, string> }) {
   const [open, setOpen] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const picture = (name: string) => Object.hasOwn(icons, name) && <SkillIcon src={icons[name]} />;

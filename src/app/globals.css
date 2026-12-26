@@ -775,6 +775,7 @@ html[data-filtering] [data-card] {
 }
 #skills .cargo {
   --lift: 3rem;
+  --tilt: 0deg;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1199,16 +1200,9 @@ html[data-filtering] .sections {
 }
 
 /* ---------- Skills: a fleet. Containers on deck are used in projects, the rest ride in the hull. ---------- */
-.fleet > li {
-  --tilt: 0deg;
-}
 .deck > li {
   flex: 0 1 auto;
   min-width: min(100%, var(--least));
-}
-/* A sixty-letter name with no spaces still has to fit its container. */
-.container-skill span {
-  overflow-wrap: anywhere;
 }
 /* Two containers to a row on a phone; a long name takes a row of its own. */
 @media (max-width: 639px) {
@@ -1216,10 +1210,8 @@ html[data-filtering] .sections {
     row-gap: 1.5rem;
   }
   .fleet .deck {
-    padding-inline: 0.75rem;
-  }
-  .fleet .deck {
     align-items: stretch;
+    padding-inline: 0.75rem;
   }
   .deck > li {
     flex: 0 1 calc(50% - 0.125rem);
@@ -1253,6 +1245,8 @@ html[data-filtering] .sections {
   }
 }
 .container-skill {
+  /* A sixty-letter name with no spaces still has to fit. */
+  overflow-wrap: anywhere;
   scroll-margin-top: 8rem;
   scroll-margin-bottom: min(31rem, 65svh);
 }
@@ -1325,13 +1319,15 @@ html[data-filtering] .sections {
 }
 @media (min-width: 40rem) {
   .docket {
-    inset: auto 1.25rem 1.25rem auto;
+    left: auto;
+    right: 1.25rem;
     width: 22rem;
   }
 }
-@media (min-width: 40rem) and (max-width: 767px) {
+/* The nav leaves the bottom of the screen. */
+@media (min-width: 768px) {
   .docket {
-    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    bottom: 1.25rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

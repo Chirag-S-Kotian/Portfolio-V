@@ -140,12 +140,13 @@ function Skills({ section, content }: { section: Section; content: Content }) {
     if (used.length) barge.deck.push({ name, projects: used });
     else barge.hull.push(name);
   }
-  for (const barge of Array.from(fleet.values())) barge.deck.sort((a, b) => b.projects.length - a.projects.length);
+  const barges = Array.from(fleet.values());
+  for (const barge of barges) barge.deck.sort((a, b) => b.projects.length - a.projects.length);
   return (
     <section id="skills" className="wrap space-y-6 py-20 lg:py-24">
       <Heading heading={section.heading} intro={section.intro} />
       {section.body && <Markdown className="prose max-w-[65ch]">{section.body}</Markdown>}
-      <SkillFleet fleet={Array.from(fleet.values())} icons={content.skillIcons} projects={projects.map(({ title, dates, href }) => ({ title, dates, href }))} />
+      <SkillFleet fleet={barges} icons={content.skillIcons} projects={projects.map(({ title, dates, href }) => ({ title, dates, href }))} />
     </section>
   );
 }
